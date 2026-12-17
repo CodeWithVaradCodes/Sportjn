@@ -55,7 +55,7 @@ export function Footer({ onOpenModal }: FooterProps) {
   };
 
   return (
-    <footer id="footer" className="footer">
+    <footer id="footer" className="footer is-v2 -mt-8 pt-8">
       <div className="padding-global">
         <div className="w-layout-blockcontainer container-large w-container">
           <div className="footer__padding">

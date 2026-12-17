@@ -17,7 +17,7 @@ export default function App() {
       <div className="min-h-screen flex flex-col bg-white text-black overflow-x-clip">
         <Navbar onOpenModal={setModalFlow} />
 
-        <main className="flex-1">
+        <main className="flex-1 relative z-[5] bg-white">
           <MetapicHero onOpenModal={setModalFlow} />
           <AboutAndPartners onOpenModal={setModalFlow} />
           <CommunityMeetChat onOpenModal={setModalFlow} />
