@@ -1,0 +1,6 @@
+{
+  "name": "sportinsweden.se",
+  "description": "Sweden's performance influencer marketing and creator commerce platform connecting Nordic sports brands with vetted athletes and fitness creators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
