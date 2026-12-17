@@ -103,7 +103,7 @@ export function AboutAndPartners({ onOpenModal }: AboutAndPartnersProps) {
                       <div className="about__item-wr">
                         <img
                           src={MP_ASSETS.aboutBrandsImg}
-                          alt="For Brands campaign creative on Metapic"
+                          alt="For Brands campaign creative on SportIN Sweden"
                           className="img-about"
                         />
                         <div className="about__item-bg">
@@ -156,7 +156,7 @@ export function AboutAndPartners({ onOpenModal }: AboutAndPartnersProps) {
                       <div className="about__item-wr">
                         <img
                           src={MP_ASSETS.aboutCreatorsImg}
-                          alt="For Creators on Metapic"
+                          alt="For Creators on SportIN Sweden"
                           className="img-about"
                         />
                         <div className="about__item-bg">

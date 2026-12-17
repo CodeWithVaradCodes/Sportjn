@@ -244,7 +244,7 @@ export function CommunityMeetChat({ onOpenModal }: CommunityMeetChatProps) {
                     transition={{ duration: 0.6 }}
                     className="section-title-48 text-color-black"
                   >
-                    Meet Your Local Partner at Metapic
+                    Meet Your Local Partner at SportIN Sweden
                   </motion.h2>
                   <div className="mw-374">
                     <div className="p3-16-regular text-color-subtitle_whitebg">
@@ -365,8 +365,8 @@ export function CommunityMeetChat({ onOpenModal }: CommunityMeetChatProps) {
             <div className="chat__padding">
               <div className="chat__wr">
                 <div className="chat__top">
-                  <div className="logo-link is-chat">
-                    <MetapicLogo className="w-full h-auto path-brown text-[#3a0422]" />
+                  <div className="logo-link is-chat flex justify-center">
+                    <MetapicLogo variant="dark" className="h-[34px] w-auto object-contain" />
                   </div>
                 </div>
 

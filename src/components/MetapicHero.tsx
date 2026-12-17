@@ -59,8 +59,8 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
       <header id="hero" className="hero">
         <div className="padding-global">
           <div className="w-layout-blockcontainer container-large w-container">
-            <div className="hero__padding">
-              <div className="hero__wr">
+            <div className="hero__padding !pt-[12vh] md:!pt-[13vh]">
+              <div className="hero__wr !justify-start gap-6 md:gap-8">
                 <div className="hero__b-top">
                   <h1 className="hero__title">
                     {HERO_WORDS.map((word, idx) => (
@@ -134,12 +134,47 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
                               className="image-8 img-100"
                             />
                           </div>
-                          <div>Metapic for Brands</div>
+                          <div>SportIN Sweden for Brands</div>
                         </button>
                       </motion.div>
                     </div>
                   </div>
                 </div>
+
+                {/* Partnered Brands Strip in freed hero lower space (matches reference screenshot) */}
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.48, ease: EASE_OUT }}
+                  className="w-full relative z-[4] mt-6 md:mt-10 border-t border-white/15 pt-5 pb-3 overflow-hidden [mask-image:linear-gradient(to_right,transparent_0%,black_7%,black_93%,transparent_100%)]"
+                >
+                  <div className="sportin-marquee-track select-none">
+                    {[0, 1, 2].map((dupIdx) => (
+                      <div key={dupIdx} className="flex items-center shrink-0">
+                        <span className="w-1 h-1 rounded-full bg-white/35 mx-7 md:mx-10 inline-block" aria-hidden="true" />
+                        <span className="text-[#d9d9d9] font-black uppercase tracking-[-0.04em] text-[1.05rem] md:text-[1.22rem] scale-x-[0.82] origin-center whitespace-nowrap">
+                          HANSBO SPORT
+                        </span>
+                        <span className="w-1 h-1 rounded-full bg-white/35 mx-7 md:mx-10 inline-block" aria-hidden="true" />
+                        <span className="text-[#e5e5e5] font-extrabold lowercase tracking-[-0.03em] text-[1.15rem] md:text-[1.3rem] whitespace-nowrap">
+                          uhip
+                        </span>
+                        <span className="w-1 h-1 rounded-full bg-white/35 mx-7 md:mx-10 inline-block" aria-hidden="true" />
+                        <span className="text-[#e2e2e2] font-bold uppercase tracking-[0.06em] text-[0.95rem] md:text-[1.05rem] whitespace-nowrap">
+                          HERBOX
+                        </span>
+                        <span className="w-1 h-1 rounded-full bg-white/35 mx-7 md:mx-10 inline-block" aria-hidden="true" />
+                        <span className="text-[#e5e5e5] italic font-serif tracking-[0.01em] text-[1.1rem] md:text-[1.25rem] whitespace-nowrap">
+                          PS of Sweden
+                        </span>
+                        <span className="w-1 h-1 rounded-full bg-white/35 mx-7 md:mx-10 inline-block" aria-hidden="true" />
+                        <span className="text-[#e8e8e8] font-bold lowercase tracking-[-0.02em] text-[1.1rem] md:text-[1.22rem] whitespace-nowrap">
+                          arla
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
 
                 <div className="hero__b-bottom">
                   <motion.div

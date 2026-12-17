@@ -150,8 +150,8 @@ export function Footer({ onOpenModal }: FooterProps) {
 
             <div className="footer__cont">
               <div className="footer__cont-wr">
-                <a href="#hero" aria-current="page" className="footer__logo w-inline-block w--current">
-                  <MetapicLogo className="w-full h-auto path-white-2 text-white" />
+                <a href="#hero" aria-current="page" className="footer__logo w-inline-block w--current flex items-center">
+                  <MetapicLogo variant="light" className="h-[24px] w-auto object-contain" />
                 </a>
                 <div className="footer__b-links-2">
                   <a href="#faq" className="f-link__policy">Privacy Policy</a>
@@ -166,7 +166,7 @@ export function Footer({ onOpenModal }: FooterProps) {
                 </div>
               </div>
 
-              <div className="f-link__policy">© 2026 Metapic</div>
+              <div className="f-link__policy">© 2026 SportIN Sweden</div>
 
               <div className="footer__b-links-2">
                 <a

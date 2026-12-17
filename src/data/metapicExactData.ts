@@ -263,7 +263,7 @@ export const WHY_CREATORS_TABS = [
     title: 'Performance-Based Payouts and Product Gifting',
     subtitle: 'The better you perform, the higher your commission gets. Guaranteed',
     paneImg: '/mp/dd38f96c6947.avif',
-    paneAlt: 'Performance-Based Payouts and Product Gifting dashboard on Metapic',
+    paneAlt: 'Performance-Based Payouts and Product Gifting dashboard on SportIN Sweden',
     mobileImg: '/mp/98f183a05e73.avif',
   },
   {
@@ -272,7 +272,7 @@ export const WHY_CREATORS_TABS = [
     title: '1:1 Campaign Support',
     subtitle: "You're never alone – a dedicated expert supports you throughout every campaign",
     paneImg: '/mp/83dcbcb85687.avif',
-    paneAlt: '1:1 Campaign Support with dedicated creator expert on Metapic',
+    paneAlt: '1:1 Campaign Support with dedicated creator expert on SportIN Sweden',
     mobileImg: '/mp/f926728f3446.avif',
   },
   {
@@ -281,7 +281,7 @@ export const WHY_CREATORS_TABS = [
     title: 'All Major Social Platforms',
     subtitle: 'Earn with Instagram, TikTok, YouTube, Snapchat & more – wherever you create',
     paneImg: '/mp/4b3eb6633285.avif',
-    paneAlt: 'All major social platforms supported on Metapic',
+    paneAlt: 'All major social platforms supported on SportIN Sweden',
     mobileImg: '/mp/33ebab4dd25c.avif',
   },
   {
@@ -291,7 +291,7 @@ export const WHY_CREATORS_TABS = [
     subtitle:
       'Boost clicks & track performance with your free creator landing page with zezam.io',
     paneImg: '/mp/9c3fc5a0a4e6.avif',
-    paneAlt: 'Smart Link-in-Bio powered by zezam.io on Metapic',
+    paneAlt: 'Smart Link-in-Bio powered by zezam.io on SportIN Sweden',
     mobileImg: '/mp/15c5f1250e8a.avif',
   },
 ];
@@ -426,16 +426,16 @@ export const FAQ_DATA: Record<FaqCategory, { q: string; a: string }[]> = {
       a: "If you don't have a personal account manager, feel free to reach out via our contact form.",
     },
     {
-      q: 'Is there a Metapic app?',
-      a: 'Yes — the Metapic creator app is now available. Download it on the App Store (iOS) or Google Play (Android) to track your links, clicks, and earnings on the go.',
+      q: 'Is there a SportIN Sweden app?',
+      a: 'Yes — the SportIN Sweden creator app is now available. Download it on the App Store (iOS) or Google Play (Android) to track your links, clicks, and earnings on the go.',
     },
     {
-      q: 'Why should I work with Metapic compared to other platforms?',
-      a: 'Metapic is one of the most established players in the influencer marketing space, with over 7 years of experience and partnerships with major European brands. With 8 local offices, we stay close to our creator community and clients, tailoring campaigns to fit local markets and needs.',
+      q: 'Why should I work with SportIN Sweden compared to other platforms?',
+      a: 'SportIN Sweden is one of the most established players in the influencer marketing space, with over 7 years of experience and partnerships with major European brands. With 8 local offices, we stay close to our creator community and clients, tailoring campaigns to fit local markets and needs.',
     },
     {
-      q: 'Which countries is Metapic active in?',
-      a: 'Metapic operates in over 18 global markets and has offices in Madrid, Paris, Berlin, Rotterdam, London, Milan, Warsaw, and Stockholm.',
+      q: 'Which countries is SportIN Sweden active in?',
+      a: 'SportIN Sweden operates in over 18 global markets and has offices in Madrid, Paris, Berlin, Rotterdam, London, Milan, Warsaw, and Stockholm.',
     },
   ],
   brands: [
@@ -470,8 +470,8 @@ export const FAQ_DATA: Record<FaqCategory, { q: string; a: string }[]> = {
   ],
   creators: [
     {
-      q: 'Is there a Metapic app?',
-      a: 'Yes — the Metapic creator app is now available. Download it on the App Store (iOS) or Google Play (Android) to track your links, clicks, and earnings on the go.',
+      q: 'Is there a SportIN Sweden app?',
+      a: 'Yes — the SportIN Sweden creator app is now available. Download it on the App Store (iOS) or Google Play (Android) to track your links, clicks, and earnings on the go.',
     },
     {
       q: 'Will I receive products from the brands I promote?',
@@ -482,7 +482,7 @@ export const FAQ_DATA: Record<FaqCategory, { q: string; a: string }[]> = {
       a: "Once accepted, you can add your bank details. After earning 50 (or your local currency equivalent), you'll be able to request a payout.",
     },
     {
-      q: 'What are the minimum requirements to join Metapic?',
+      q: 'What are the minimum requirements to join SportIN Sweden?',
       a: 'You must be at least 18 years old and typically have at least 5,000 followers on Instagram. Acceptance is based on content quality, relevance, and engagement.',
     },
   ],

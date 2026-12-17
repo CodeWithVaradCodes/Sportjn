@@ -41,7 +41,7 @@ const FLOW_META: Record<
   },
   'book-demo': {
     eyebrow: 'For Brands · Managed Agency',
-    title: 'Book a tailored Metapic walkthrough',
+    title: 'Book a tailored SportIN Sweden walkthrough',
     subtitle:
       'Tell us about your goals, target markets, and timeline—our local team will match you with the right creators.',
     ctaLabel: 'Request Demo',
@@ -66,7 +66,7 @@ const FLOW_META: Record<
   },
   contact: {
     eyebrow: 'Local Support',
-    title: 'Contact your local Metapic team',
+    title: 'Contact your local SportIN Sweden team',
     subtitle: 'Select an office and share how we can help with your creator or brand inquiries.',
     ctaLabel: 'Send Message',
     accentBg: '#ffc5ec',
@@ -151,7 +151,7 @@ export function MetapicModal({ flow, onClose, onSwitchFlow }: MetapicModalProps)
           >
             {/* Header Bar */}
             <div className="bg-black text-white px-6 py-5 flex items-center justify-between">
-              <MetapicLogo className="w-[100px] h-[19px]" />
+              <MetapicLogo variant="light" className="h-[24px] w-auto object-contain" />
               <button
                 type="button"
                 onClick={onClose}
@@ -215,7 +215,7 @@ export function MetapicModal({ flow, onClose, onSwitchFlow }: MetapicModalProps)
                     onClick={onClose}
                     className="mt-2 px-6 py-2.5 rounded-full text-xs font-semibold bg-black text-white hover:bg-[#1c1c1c] transition-colors cursor-pointer"
                   >
-                    Return to Metapic
+                    Return to SportIN Sweden
                   </button>
                 </div>
               ) : (

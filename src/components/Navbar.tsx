@@ -18,7 +18,6 @@ const LANGUAGES = [
 ];
 
 export function Navbar({ onOpenModal }: NavbarProps) {
-  const [brandsOpen, setBrandsOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [selectedLang, setSelectedLang] = useState('En');
@@ -33,7 +32,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
   const [navHidden, setNavHidden] = useState(false);
   const lastScrollY = useRef(0);
 
-  // Exact Metapic navscrollhide-1.0.0 behavior: hide on scroll down after hero, reveal on scroll up
+  // Exact navscrollhide-1.0.0 behavior: hide on scroll down after hero, reveal on scroll up
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
@@ -59,14 +58,14 @@ export function Navbar({ onOpenModal }: NavbarProps) {
 
   return (
     <>
-      {/* Exact mobile Metapic App Announcement Bar (#mp-app-bar) */}
+      {/* Mobile SportIN Sweden App Announcement Bar */}
       {!appBannerDismissed && (
         <div
           id="mp-app-bar"
           className="md:hidden fixed top-0 left-0 right-0 z-[99999] flex items-center gap-[10px] px-3 h-[44px] bg-black text-white text-[13px] leading-[1.2] border-b border-white/10"
         >
           <span className="flex-1 min-w-0 whitespace-nowrap overflow-hidden text-ellipsis">
-            The Metapic App is here
+            The SportIN Sweden App is here
           </span>
           <a
             href="#footer"
@@ -85,7 +84,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
         </div>
       )}
 
-      {/* Exact Metapic .navigation */}
+      {/* Main Navigation */}
       <div
         className="navigation"
         style={{
@@ -103,8 +102,8 @@ export function Navbar({ onOpenModal }: NavbarProps) {
                 aria-current="page"
                 className="nav__logo w-nav-brand w--current"
               >
-                <div className="logo w-embed">
-                  <MetapicLogo className="w-[116px] h-[22px] text-white" />
+                <div className="logo w-embed flex items-center">
+                  <MetapicLogo variant="light" className="h-[26px] w-auto object-contain" />
                 </div>
               </a>
 
@@ -118,140 +117,19 @@ export function Navbar({ onOpenModal }: NavbarProps) {
                   aria-current="page"
                   className="nav__logo is-menu w-nav-brand w--current"
                 >
-                  <MetapicLogo className="w-[136px] h-[26px]" />
+                  <MetapicLogo variant="dark" className="h-[28px] w-auto object-contain" />
                 </a>
 
                 <a
-                  href="#collaboration"
+                  href="#hero"
                   onClick={() => setMobileMenuOpen(false)}
                   className="nav__link pink w-nav-link w--current"
                 >
-                  For Creators
+                  Home
                 </a>
 
-                {/* For Brands Dropdown */}
-                <div
-                  className="dropdown-4 w-dropdown"
-                  onMouseEnter={() => setBrandsOpen(true)}
-                  onMouseLeave={() => setBrandsOpen(false)}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setBrandsOpen((p) => !p)}
-                    className="nav__link w-dropdown-toggle flex items-center gap-1.5 bg-transparent border-0 cursor-pointer"
-                  >
-                    <span>For Brands</span>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="12"
-                      height="12"
-                      viewBox="0 0 12 12"
-                      fill="none"
-                      className={`transition-transform duration-200 ${brandsOpen ? 'rotate-180' : ''}`}
-                    >
-                      <path
-                        d="M3 4.5L6 7.5L9 4.5"
-                        stroke="currentColor"
-                        strokeWidth="1.4"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </button>
-
-                  {brandsOpen && (
-                    <nav className="dropdown-list-4 w-dropdown-list w--open" style={{ display: 'block' }}>
-                      <div className="dropdown-list-4__wr">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setBrandsOpen(false);
-                            onOpenModal('book-demo');
-                          }}
-                          className="dropdown-link-2 w-inline-block text-left w-full bg-transparent border-0 cursor-pointer"
-                        >
-                          <div className="subtext-menu">With expert support</div>
-                          <div className="ico-flex-menu">
-                            <img
-                              src={MP_ASSETS.navAgencyIcon}
-                              alt=""
-                              className="menu-ico"
-                            />
-                            <div>
-                              <div className="dropdown-title">Managed in-house agency</div>
-                              <div className="subtext-menu">From matching to results</div>
-                            </div>
-                          </div>
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setBrandsOpen(false);
-                            onOpenModal('signup-brand');
-                          }}
-                          className="dropdown-link-2 w-inline-block text-left w-full bg-transparent border-0 cursor-pointer"
-                        >
-                          <div className="subtext-menu">For full control</div>
-                          <div className="ico-flex-menu">
-                            <img
-                              src={MP_ASSETS.navSelfServiceIcon}
-                              alt=""
-                              className="menu-ico"
-                            />
-                            <div>
-                              <div className="dropdown-title">Self-service</div>
-                              <div className="subtext-menu">Launch and manage campaigns fast</div>
-                            </div>
-                          </div>
-                        </button>
-                      </div>
-                    </nav>
-                  )}
-                </div>
-
-                {/* Mobile For Brands items */}
                 <a
-                  href="#partners"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="nav__link is-mb border-0 w-inline-block"
-                >
-                  <div>For Brands</div>
-                  <div className="subtext-menu mtb-0-5">With expert support</div>
-                </a>
-
-                <div className="ico-flex-menu is-hidden">
-                  <img src={MP_ASSETS.navAgencyIcon} alt="" className="menu-ico" />
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      onOpenModal('book-demo');
-                    }}
-                    className="nav__link is-mb is-0 w-inline-block bg-transparent border-0 text-left"
-                  >
-                    <div>Managed in-house agency</div>
-                    <div className="subtext-menu">From matching to results</div>
-                  </button>
-                </div>
-
-                <div className="ico-flex-menu is-hidden">
-                  <img src={MP_ASSETS.navSelfServiceIcon} alt="" className="menu-ico" />
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      onOpenModal('signup-brand');
-                    }}
-                    className="nav__link is-mb is-0 w-inline-block bg-transparent border-0 text-left"
-                  >
-                    <div>Self-service</div>
-                    <div className="subtext-menu">Launch and manage campaigns fast</div>
-                  </button>
-                </div>
-
-                <a
-                  href="#why"
+                  href="#about"
                   onClick={() => setMobileMenuOpen(false)}
                   className="nav__link w-nav-link"
                 >

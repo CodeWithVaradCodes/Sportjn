@@ -128,7 +128,7 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                   transition={{ duration: 0.6 }}
                   className="section-title-48"
                 >
-                  Why Creators Choose Metapic
+                  Why Creators Choose SportIN Sweden
                 </motion.h2>
 
                 <div className="why__tabs">
@@ -209,7 +209,7 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                     Earnings Calculator
                   </motion.h2>
                   <div className="p3-16-regular text-color-subtitle_whitebg split-3">
-                    Estimate your potential earnings as a creator on Metapic
+                    Estimate your potential earnings as a creator on SportIN Sweden
                   </div>
                 </div>
 
@@ -219,11 +219,11 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                     <div className="calculator__left">
                       <div className="calculator__left-info">
                         <h3 className="calculator__left-title">
-                          Earn as a creator on Metapic
+                          Earn as a creator on SportIN Sweden
                         </h3>
                       </div>
-                      <div className="calculation__logo">
-                        <MetapicLogo className="w-full h-auto path-indigo text-[#35445f]" />
+                      <div className="calculation__logo flex items-center">
+                        <MetapicLogo variant="dark" className="h-[26px] w-auto object-contain" />
                       </div>
                       <div className="calculation__b _2">
                         <img
@@ -444,8 +444,8 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                 {/* Left Sticky Info */}
                 <div className="faq__left">
                   <div className="faq__label">
-                    <div className="faq__logo">
-                      <MetapicLogo className="w-full h-auto path-black text-black" />
+                    <div className="faq__logo flex items-center">
+                      <MetapicLogo variant="dark" className="h-[22px] w-auto object-contain" />
                     </div>
                     <div className="dot-purple" />
                     <div className="faq__label-text">FAQ</div>
@@ -457,7 +457,7 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                       </h2>
                     </div>
                     <div className="p3-16-regular text-color-subtitle_whitebg is-faq split-3">
-                      Key information for creators and brands working with Metapic.
+                      Key information for creators and brands working with SportIN Sweden.
                     </div>
                   </div>
                 </div>
@@ -557,7 +557,7 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                   </h2>
                   <div className="mw-418">
                     <div className="p3-16-regular text-color-black">
-                      Join Metapic today and start connecting with the right brands and creators to drive real results
+                      Join SportIN Sweden today and start connecting with the right brands and creators to drive real results
                     </div>
                   </div>
                 </div>
