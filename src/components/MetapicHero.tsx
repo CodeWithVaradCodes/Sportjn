@@ -1,61 +1,69 @@
-import { useEffect, useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import { ModalFlowType, MP_ASSETS } from '../data/metapicExactData';
 import { PartnerLogosMarquee } from './PartnerLogosMarquee';
+import {
+  FeedMetricsOverlay,
+  FeedStage,
+  PhoneFeedScreen,
+} from './StepIntoFeedShowcase';
 
 interface MetapicHeroProps {
   onOpenModal: (flow: ModalFlowType) => void;
 }
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
-const HERO_WORDS = ['Where', 'Creators', 'and', 'Brands', 'Grow', 'Together'];
 
 export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
-  const orbitRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const productStageRef = useRef<HTMLDivElement | null>(null);
+  const productSectionRef = useRef<HTMLElement | null>(null);
+  const inProductView = useInView(productSectionRef, { amount: 0.25 });
+  const [feedStage, setFeedStage] = useState<FeedStage>('splash');
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 992 : true
+  );
 
-  const { scrollYProgress: handProgress } = useScroll({
-    target: productStageRef,
-    offset: ['start 92%', 'start 28%'],
-  });
-  const handTranslateX = useTransform(handProgress, [0, 1], ['-38%', '-30%']);
-  const handTranslateY = useTransform(handProgress, [0, 1], [120, 0]);
-  const cornerOpacity = useTransform(handProgress, [0.35, 0.85], [0, 1]);
-
-  // Exact Metapic GSAP orbital circular motion: radius = 10 + i*5, duration = 5 + i*1
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    const boxes = orbitRefs.current.filter(Boolean) as HTMLDivElement[];
-    const states = boxes.map((_, i) => ({
-      radius: 10 + i * 5,
-      speed: (Math.PI * 2) / ((5 + i * 1) * 1000),
-      angle: ((i * 1.37) % 1) * Math.PI * 2,
-    }));
-
-    let rafId = 0;
-    let lastTime = performance.now();
-
-    const tick = (now: number) => {
-      const dt = now - lastTime;
-      lastTime = now;
-      boxes.forEach((el, i) => {
-        const st = states[i];
-        st.angle += st.speed * dt;
-        const x = st.radius * Math.cos(st.angle);
-        const y = st.radius * Math.sin(st.angle);
-        el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
-      });
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    const mq = window.matchMedia('(min-width: 992px)');
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
   }, []);
 
+  const { scrollYProgress: handProgress } = useScroll({
+    target: productSectionRef,
+    offset: ['start 96%', 'start 32%'],
+  });
+  const handTranslateX = useTransform(
+    handProgress,
+    [0, 1],
+    isDesktop ? ['-36%', '-30%'] : ['0%', '0%']
+  );
+  const handTranslateY = useTransform(handProgress, [0, 1], [190, 0]);
+  const handOpacity = useTransform(handProgress, [0, 0.28], [0, 1]);
+  const cornerOpacity = useTransform(handProgress, [0.45, 0.9], [0, 1]);
+
+  // Sequence when user scrolls into Page 2 ("Step into the feed"):
+  // splash (pink sportin SWEDEN screen) -> grey IG skeletons -> brand reveal -> max 4 animated metrics
+  useEffect(() => {
+    if (!inProductView) {
+      setFeedStage('splash');
+      return;
+    }
+
+    const t1 = window.setTimeout(() => setFeedStage('skeleton'), 550);
+    const t2 = window.setTimeout(() => setFeedStage('brand'), 1550);
+    const t3 = window.setTimeout(() => setFeedStage('metrics'), 1950);
+
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(t3);
+    };
+  }, [inProductView]);
+
   return (
-    <div ref={productStageRef} className="b-header">
+    <div className="b-header">
       {/* SECTION 1: HERO (#hero) */}
       <header id="hero" className="hero">
         <div className="padding-global">
@@ -64,43 +72,18 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
               <div className="hero__wr !justify-start gap-4 md:gap-5">
                 <div className="hero__b-top">
                   <h1 className="hero__title">
-                    {HERO_WORDS.map((word, idx) => (
-                      <span key={word} className="word inline-block mr-[0.26em]">
-                        <motion.span
-                          className="inline-block"
-                          initial={{ opacity: 0, x: '1em' }}
-                          animate={{ opacity: 1, x: '0em' }}
-                          transition={{
-                            duration: 0.6,
-                            delay: 0.06 + idx * 0.04,
-                            ease: EASE_OUT,
-                          }}
-                        >
-                          {word}
-                        </motion.span>
-                      </span>
-                    ))}
+                    Where Creators and Brands Grow Together
                   </h1>
 
                   <div className="margin-top is-hero">
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.65, delay: 0.3, ease: EASE_OUT }}
-                      className="p3-16-regular"
-                    >
+                    <div className="p3-16-regular">
                       Join 100,000+ creators and trusted brands boosting their reach through performance-driven collaboration
-                    </motion.div>
+                    </div>
                   </div>
 
                   <div className="margin-top margin-1-5rem">
                     <div className="button-group">
-                      <motion.div
-                        initial={{ opacity: 0, x: -16 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.6, delay: 0.38, ease: EASE_OUT }}
-                        className="hero__btn _1"
-                      >
+                      <div className="hero__btn _1">
                         <button
                           type="button"
                           onClick={() => onOpenModal('signup-creator')}
@@ -115,14 +98,9 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
                           </div>
                           <div>Sign up as a Creator</div>
                         </button>
-                      </motion.div>
+                      </div>
 
-                      <motion.div
-                        initial={{ opacity: 0, x: 16 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.6, delay: 0.38, ease: EASE_OUT }}
-                        className="hero__btn _2"
-                      >
+                      <div className="hero__btn _2">
                         <button
                           type="button"
                           onClick={() => onOpenModal('book-demo')}
@@ -137,7 +115,7 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
                           </div>
                           <div>SportIN Sweden for Brands</div>
                         </button>
-                      </motion.div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -146,14 +124,9 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
                 <PartnerLogosMarquee />
 
                 <div className="hero__b-bottom">
-                  <motion.div
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.55, delay: 0.5, ease: EASE_OUT }}
-                    className="hero__links"
-                  >
+                  <div className="hero__links">
                     <a
-                      href="https://www.instagram.com/metapicuk/?hl=en"
+                      href="https://www.instagram.com/sportinsweden.se/"
                       target="_blank"
                       rel="noreferrer"
                       className="s-link"
@@ -169,21 +142,18 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
                     >
                       LinkedIn
                     </a>
-                  </motion.div>
+                  </div>
 
-                  <motion.a
+                  <a
                     href="#product"
                     aria-label="Scroll down"
-                    initial={{ opacity: 0, y: -16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.55, delay: 0.5, ease: EASE_OUT }}
                     className="hero__arrow w-inline-block"
                   >
                     <img
                       src={MP_ASSETS.arrowDownButton}
                       alt="Scroll down arrow"
                     />
-                  </motion.a>
+                  </a>
                 </div>
               </div>
             </div>
@@ -200,202 +170,69 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
         </div>
       </header>
 
-      {/* SECTION 2: ORBITING PRODUCT COLLAGE + STICKY HAND HOLDING VIDEO PHONE */}
-      <section id="product" className="product">
+      {/* SECTION 2: PAGE 2 ("Step into the feed") + INSTAGRAM FEED PHONE + MAX 4 METRICS */}
+      <section ref={productSectionRef} id="product" className="product bg-white">
         <div className="padding-global">
-            <div className="w-layout-blockcontainer container-large w-container">
-              <div className="product__wr">
-                {/* Group b-1 */}
-                <div className="product__b b-1">
-                  <img
-                    ref={(el) => {
-                      orbitRefs.current[0] = el as unknown as HTMLDivElement;
-                    }}
-                    src={MP_ASSETS.prodPhoto1}
-                    alt="Two smiling women, one wearing an orange sweater and the other a blue blouse, holding skincare products against a beige background."
-                    className="box"
-                  />
-                  <div
-                    ref={(el) => {
-                      orbitRefs.current[1] = el;
-                    }}
-                    className="product__label b-1 box"
-                  >
-                    <img
-                      src={MP_ASSETS.prodBrandXlash}
-                      alt="Xlash logo with black text on a light green rounded square background."
-                    />
-                  </div>
-                </div>
-
-                {/* Group b-2 */}
-                <div className="product__b b-2">
-                  <div className="product__b-wr">
-                    <div
-                      ref={(el) => {
-                        orbitRefs.current[2] = el;
-                      }}
-                      className="product__label b-2 _1 box"
-                    >
-                      <img
-                        src={MP_ASSETS.prodBrandDyson}
-                        alt="Dyson brand logo in black lowercase letters on a light blue rounded square background."
-                      />
-                    </div>
-                    <div
-                      ref={(el) => {
-                        orbitRefs.current[3] = el;
-                      }}
-                      className="product__label b-2 _2 box"
-                    >
-                      <img
-                        src={MP_ASSETS.prodPhoto2}
-                        alt="Two young adults, a man and woman, smiling while looking at a tablet together on a couch."
-                      />
-                    </div>
-                    <div
-                      ref={(el) => {
-                        orbitRefs.current[4] = el;
-                      }}
-                      className="product__label b-2 _3 box"
-                    >
-                      <img
-                        src={MP_ASSETS.prodBrandAdidas}
-                        alt="Adidas logo on a pink rounded square background."
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Group b-3 */}
-                <div className="product__b b-3">
-                  <div className="product__b-wr">
-                    <div
-                      ref={(el) => {
-                        orbitRefs.current[5] = el;
-                      }}
-                      className="product__label b-3 _1 box"
-                    >
-                      <img
-                        src={MP_ASSETS.prodBrandAsos}
-                        alt="ASOS brand logo in black on a light purple background."
-                      />
-                    </div>
-                    <div
-                      ref={(el) => {
-                        orbitRefs.current[6] = el;
-                      }}
-                      className="product__label b-3 _2 box"
-                    >
-                      <img
-                        src={MP_ASSETS.prodPhoto3}
-                        alt="Group of four diverse young adults smiling and wearing fashionable sunglasses against a light background."
-                      />
-                    </div>
-                    <div
-                      ref={(el) => {
-                        orbitRefs.current[7] = el;
-                      }}
-                      className="product__label b-3 _3 box"
-                    >
-                      <img
-                        src={MP_ASSETS.prodBrandNordicNest}
-                        alt="Nordic Nest brand logo with black text on a beige rounded square background."
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Group b-4 */}
-                <div className="product__b b-4">
-                  <div className="product__b-wr">
-                    <div
-                      ref={(el) => {
-                        orbitRefs.current[8] = el;
-                      }}
-                      className="product__label b-4 _1 box"
-                    >
-                      <img
-                        src={MP_ASSETS.prodBrandLyko}
-                        alt="LYKO brand logo with white text on a light blue background."
-                      />
-                    </div>
-                    <div
-                      ref={(el) => {
-                        orbitRefs.current[9] = el;
-                      }}
-                      className="product__label b-4 _2 box"
-                    >
-                      <img
-                        src={MP_ASSETS.prodPhoto4}
-                        alt="Young man in a green shirt holding and looking at a mint green smartphone."
-                      />
-                    </div>
-                    <div
-                      ref={(el) => {
-                        orbitRefs.current[10] = el;
-                      }}
-                      className="product__label b-4 _3 box"
-                    >
-                      <img
-                        src={MP_ASSETS.prodBrandNike}
-                        alt="Nike brand logo on a light green rounded square background."
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Exact Sticky Floating Hand Holding Video Phone + Pink Corner SVG */}
-        <motion.div
-          className="main-img"
-          style={{
-            x: handTranslateX,
-            y: handTranslateY,
-          }}
-        >
-          <div className="main-img__wr">
-            <img
-              src={MP_ASSETS.handPhone}
-              alt="Hand holding a black smartphone with a blank screen facing forward."
-              className="img-hand"
-            />
-            <motion.div
-              className="main-img__corner"
-              style={{ opacity: cornerOpacity }}
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 110 109" fill="none">
-                <path
-                  d="M101.404 9H42.4795C23.9893 9 9 23.9893 9 42.4796V100.734"
-                  stroke="currentColor"
-                  strokeWidth="16.0702"
-                  strokeLinecap="round"
-                  className="path-pink"
-                />
-              </svg>
-            </motion.div>
-            <div className="product__bg-video w-background-video w-background-video-atom">
-              <video
-                autoPlay
-                loop
-                muted
-                playsInline
-                poster={MP_ASSETS.productVideoPoster}
-                style={{
-                  backgroundImage: `url("${MP_ASSETS.productVideoPoster}")`,
-                  objectFit: 'cover',
-                  width: '100%',
-                  height: '100%',
-                }}
+          <div className="w-layout-blockcontainer container-large w-container">
+            <div className="product__wr !h-auto min-h-screen flex flex-col items-center justify-start pt-14 md:pt-20 pb-[340px] lg:pb-12">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={inProductView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                transition={{ duration: 0.6, ease: EASE_OUT }}
+                className="text-center max-w-[38rem] mx-auto px-4"
               >
-                <source src={MP_ASSETS.productVideoMp4} type="video/mp4" />
-              </video>
+                <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#35445f] mb-2">
+                  SportIN Sweden Live Feed
+                </div>
+                <h2 className="section-title-48 text-black">
+                  Step into the feed
+                </h2>
+                <p className="p3-16-regular text-color-subtitle_whitebg mt-2">
+                  Watch partnered brands launch natively inside creator feeds with real-time performance attribution.
+                </p>
+              </motion.div>
+
+              {/* Max 4 Animated Performance Metrics surrounding the center hand phone */}
+              <FeedMetricsOverlay active={feedStage === 'metrics'} />
             </div>
           </div>
-        </motion.div>
+        </div>
+      </section>
+
+      {/* Sticky Hand Holding Smartphone with Pink SportIN Sweden Splash -> Grey IG Placeholders -> Brand Reveal */}
+      <motion.div
+        className="main-img"
+        style={{
+          x: handTranslateX,
+          y: handTranslateY,
+          opacity: handOpacity,
+        }}
+      >
+        <div className="main-img__wr">
+          <img
+            src={MP_ASSETS.handPhone}
+            alt="Hand holding a black smartphone showing SportIN Sweden feed"
+            className="img-hand"
+          />
+          <motion.div
+            className="main-img__corner"
+            style={{ opacity: cornerOpacity }}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 110 109" fill="none">
+              <path
+                d="M101.404 9H42.4795C23.9893 9 9 23.9893 9 42.4796V100.734"
+                stroke="currentColor"
+                strokeWidth="16.0702"
+                strokeLinecap="round"
+                className="path-pink"
+              />
+            </svg>
+          </motion.div>
+          <div className="product__bg-video overflow-hidden">
+            <PhoneFeedScreen stage={feedStage} />
+          </div>
+        </div>
+      </motion.div>
     </div>
   );
 }
