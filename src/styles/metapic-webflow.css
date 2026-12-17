@@ -92,11 +92,45 @@ html { font-size: 1rem; font-family: "Urbanist", -apple-system, BlinkMacSystemFo
   display: flex;
   width: max-content;
   align-items: center;
-  animation: sportin-brand-marquee 32s linear infinite;
+  animation: sportin-brand-marquee 42s linear infinite;
 }
 
 .sportin-marquee-track:hover {
   animation-play-state: paused;
+}
+
+.drd-lang__list.w--open {
+  position: absolute !important;
+  top: calc(100% + 10px) !important;
+  right: 0 !important;
+  left: auto !important;
+  width: 15.25rem !important;
+  padding: 1.25rem !important;
+  border-radius: 1.25rem !important;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25);
+  z-index: 250 !important;
+}
+
+.locales-list {
+  height: 9rem !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: #b7c5ec transparent;
+}
+
+.locales-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.locales-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.locales-list::-webkit-scrollbar-thumb {
+  background-color: #b7c5ec;
+  border-radius: 9999px;
 }
 
 @media (prefers-reduced-motion: reduce) {

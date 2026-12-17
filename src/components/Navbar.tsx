@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ModalFlowType, MP_ASSETS } from '../data/metapicExactData';
+import { ModalFlowType } from '../data/metapicExactData';
 import { MetapicLogo } from './MetapicLogo';
 
 interface NavbarProps {
@@ -18,7 +18,6 @@ const LANGUAGES = [
 ];
 
 export function Navbar({ onOpenModal }: NavbarProps) {
-  const [loginOpen, setLoginOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [selectedLang, setSelectedLang] = useState('En');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -31,6 +30,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
   });
   const [navHidden, setNavHidden] = useState(false);
   const lastScrollY = useRef(0);
+  const langDropdownRef = useRef<HTMLDivElement | null>(null);
 
   // Exact navscrollhide-1.0.0 behavior: hide on scroll down after hero, reveal on scroll up
   useEffect(() => {
@@ -46,6 +46,20 @@ export function Navbar({ onOpenModal }: NavbarProps) {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    if (!langOpen) return;
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (
+        langDropdownRef.current &&
+        !langDropdownRef.current.contains(e.target as Node)
+      ) {
+        setLangOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, [langOpen]);
 
   const dismissBanner = () => {
     setAppBannerDismissed(true);
@@ -136,84 +150,34 @@ export function Navbar({ onOpenModal }: NavbarProps) {
                   About
                 </a>
 
-                {/* Right Controls: Log in + Sign up */}
+                {/* Mobile Single CTA Control */}
                 <div className="nav__menu-btn-sd">
-                  <div
-                    className="dropdown w-dropdown"
-                    onMouseEnter={() => setLoginOpen(true)}
-                    onMouseLeave={() => setLoginOpen(false)}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setLoginOpen((p) => !p)}
-                      className="dropdown-toggle w-dropdown-toggle bg-transparent border-0 cursor-pointer"
-                    >
-                      <div className="nav__btn _1">
-                        <div>Log in</div>
-                      </div>
-                    </button>
-
-                    {loginOpen && (
-                      <nav
-                        className="log-in-menu w-dropdown-list w--open"
-                        style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}
-                      >
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setLoginOpen(false);
-                            setMobileMenuOpen(false);
-                            onOpenModal('login-creator');
-                          }}
-                          className="btn pink-with-icon w-inline-block border-0 cursor-pointer"
-                        >
-                          <div className="btn__icon">
-                            <img src={MP_ASSETS.loginCameraIcon} alt="" className="img-100" />
-                          </div>
-                          <div>Log in as a Creator</div>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setLoginOpen(false);
-                            setMobileMenuOpen(false);
-                            onOpenModal('login-brand');
-                          }}
-                          className="btn gray-with-icon w-inline-block border-0 cursor-pointer"
-                        >
-                          <div className="btn__icon">
-                            <img src={MP_ASSETS.loginBriefcaseIcon} alt="" className="image-8 img-100" />
-                          </div>
-                          <div>Log in as Brand</div>
-                        </button>
-                      </nav>
-                    )}
-                  </div>
-
                   <button
                     type="button"
                     onClick={() => {
                       setMobileMenuOpen(false);
-                      onOpenModal('signup-creator');
+                      onOpenModal('book-demo');
                     }}
-                    className="nav__btn _2 w-inline-block border-0 cursor-pointer"
+                    className="col-span-2 bg-[#46546d] hover:bg-[#35445f] text-white rounded-full px-6 py-3 text-sm font-semibold border-0 cursor-pointer transition-colors"
                   >
-                    <div>Sign up</div>
+                    Book a meeting
                   </button>
                 </div>
               </nav>
 
-              {/* Language Switcher + Mobile Burger */}
-              <div className="nav__manage">
+              {/* Language Switcher + Book a meeting + Mobile Burger */}
+              <div className="nav__manage flex items-center gap-3">
                 <div
-                  className="drd-lang-wh w-dropdown"
-                  onMouseEnter={() => setLangOpen(true)}
-                  onMouseLeave={() => setLangOpen(false)}
+                  ref={langDropdownRef}
+                  className="drd-lang w-dropdown relative mr-12 min-[992px]:mr-0"
                 >
                   <button
                     type="button"
+                    aria-expanded={langOpen}
                     onClick={() => setLangOpen((p) => !p)}
-                    className="drd-lang_toggle w-dropdown-toggle bg-transparent border-0 cursor-pointer flex items-center"
+                    className={`drd-lang__toggle w-dropdown-toggle bg-transparent cursor-pointer flex items-center gap-1.5 ${
+                      langOpen ? '!text-[#e6a6d0] !border-transparent' : ''
+                    }`}
                   >
                     <div className="drd-lang__img">
                       <div className="planet-lang w-embed">
@@ -227,102 +191,69 @@ export function Navbar({ onOpenModal }: NavbarProps) {
                       </div>
                     </div>
                     <div className="drd-lang__text">{selectedLang}</div>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="11"
+                      height="11"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      className={`transition-transform duration-200 ${langOpen ? 'rotate-180' : ''}`}
+                    >
+                      <path
+                        d="M3 4.5L6 7.5L9 4.5"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
                   </button>
 
                   {langOpen && (
-                    <nav className="drd-lang__list w-dropdown-list w--open" style={{ display: 'block' }}>
-                      <div>Choose your language</div>
+                    <nav className="drd-lang__list w-dropdown-list w--open">
+                      <div className="text-[13px] font-semibold text-[#1c2434]">
+                        Choose your language
+                      </div>
                       <div className="w-locales-list">
                         <div role="list" className="locales-list w-locales-items">
-                          {LANGUAGES.map((lang) => (
-                            <div key={lang} role="listitem" className="locale w-locales-item">
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setSelectedLang(lang.slice(0, 2));
-                                  setLangOpen(false);
-                                }}
-                                className={`locale-link bg-transparent border-0 text-left cursor-pointer w-full ${
-                                  selectedLang === lang.slice(0, 2) ? 'w--current' : ''
-                                }`}
-                              >
-                                {lang}
-                              </button>
-                            </div>
-                          ))}
+                          {LANGUAGES.map((lang) => {
+                            const isCurrent = selectedLang === lang.slice(0, 2);
+                            return (
+                              <div key={lang} role="listitem" className="locale w-locales-item">
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setSelectedLang(lang.slice(0, 2));
+                                    setLangOpen(false);
+                                  }}
+                                  className={`locale-link bg-transparent border-0 text-left cursor-pointer w-full ${
+                                    isCurrent ? 'w--current font-semibold text-[#1c2434]' : 'text-[#444b5a]'
+                                  }`}
+                                >
+                                  {lang}
+                                </button>
+                              </div>
+                            );
+                          })}
                         </div>
                       </div>
                     </nav>
                   )}
                 </div>
 
-                {/* Desktop Log in & Sign up Group */}
-                <div className="nav__manage-group mobhide">
-                  <div
-                    className="w-dropdown"
-                    onMouseEnter={() => setLoginOpen(true)}
-                    onMouseLeave={() => setLoginOpen(false)}
+                {/* Desktop Single Book a meeting CTA (matches reference screenshot) */}
+                <div className="nav__manage-group mobhide hidden min-[992px]:flex items-center">
+                  <button
+                    type="button"
+                    onClick={() => onOpenModal('book-demo')}
+                    className="bg-[#46546d] hover:bg-[#35445f] text-white rounded-full px-5 py-2.5 text-[14px] font-semibold leading-none border-0 cursor-pointer transition-colors whitespace-nowrap"
                   >
-                    <button
-                      type="button"
-                      onClick={() => setLoginOpen((p) => !p)}
-                      className="nav__btn is-left w-dropdown-toggle bg-transparent border-0 cursor-pointer"
-                    >
-                      <div className="nav__btn _1">
-                        <div>Log in</div>
-                      </div>
-                    </button>
-
-                    {loginOpen && (
-                      <nav
-                        className="log-in-menu w-dropdown-list w--open"
-                        style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}
-                      >
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setLoginOpen(false);
-                            onOpenModal('login-creator');
-                          }}
-                          className="btn pink-with-icon w-inline-block border-0 cursor-pointer"
-                        >
-                          <div className="btn__icon">
-                            <img src={MP_ASSETS.loginBriefcaseIcon} alt="" className="img-100" />
-                          </div>
-                          <div>Log in as a Creator</div>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setLoginOpen(false);
-                            onOpenModal('login-brand');
-                          }}
-                          className="btn gray-with-icon w-inline-block border-0 cursor-pointer"
-                        >
-                          <div className="btn__icon">
-                            <img src={MP_ASSETS.loginCameraIcon} alt="" className="image-8 img-100" />
-                          </div>
-                          <div>Log in as Brand</div>
-                        </button>
-                      </nav>
-                    )}
-                  </div>
-
-                  <div className="w-dropdown">
-                    <div className="nav__btn is-right w-dropdown-toggle">
-                      <button
-                        type="button"
-                        onClick={() => onOpenModal('signup-creator')}
-                        className="nav__btn _2 w-inline-block border-0 cursor-pointer"
-                      >
-                        <div>Sign up</div>
-                      </button>
-                    </div>
-                  </div>
+                    Book a meeting
+                  </button>
                 </div>
               </div>
 
-              {/* Mobile hamburger toggle (exact Metapic .nav__menu-btn) */}
+              {/* Mobile hamburger toggle */}
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen((p) => !p)}
