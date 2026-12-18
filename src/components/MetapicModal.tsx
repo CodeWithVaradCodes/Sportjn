@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
-import { ModalFlowType, OFFICE_LOCATIONS } from '../data/metapicExactData';
+import { ArrowUpRight, CheckCircle2, Mail, MapPin, Phone, X } from 'lucide-react';
+import { ModalFlowType, SPORTIN_AGENCY } from '../data/metapicExactData';
 import { MetapicLogo } from './MetapicLogo';
 
 interface MetapicModalProps {
@@ -22,69 +22,92 @@ const FLOW_META: Record<
   }
 > = {
   'signup-creator': {
-    eyebrow: 'For Creators',
-    title: 'Join Europe’s leading creator commerce network',
+    eyebrow: 'For Creators · Roster Application',
+    title: 'Apply to join SportIN Sweden’s 45+ roster',
     subtitle:
-      'Create trackable links across 2,000+ brands, track real-time clicks, and earn performance payouts above €50.',
-    ctaLabel: 'Create Creator Account',
+      'Proactive Nordic & European brand pitching, contract negotiation (+65% Year-1 value growth), and campaign management centered around your riding calendar.',
+    ctaLabel: 'Submit Creator Application',
     accentBg: '#d391bd',
     accentText: '#ffffff',
   },
   'signup-brand': {
-    eyebrow: 'For Brands · Self-Service',
-    title: 'Launch performance creator campaigns fast',
+    eyebrow: 'For Brands · Campaign Brief',
+    title: 'Launch an equestrian or sport campaign',
     subtitle:
-      'Access 100,000+ vetted creators across 18+ markets with transparent CPC and CPS attribution.',
-    ctaLabel: 'Get Brand Access',
+      'Receive a curated shortlist from our 45+ vetted riders, UGC creators, and horse-savvy models within 2–3 business days.',
+    ctaLabel: 'Send Campaign Brief',
     accentBg: '#35445f',
     accentText: '#ffffff',
   },
   'book-demo': {
-    eyebrow: 'For Brands · Managed Agency',
-    title: 'Book a tailored SportIN Sweden walkthrough',
+    eyebrow: 'For Brands · Skurup Studio Consultation',
+    title: 'Book a meeting with SportIN Sweden',
     subtitle:
-      'Tell us about your goals, target markets, and timeline—our local team will match you with the right creators.',
-    ctaLabel: 'Request Demo',
+      'Meet founder Sofia Wugk Tofält and our team to plan influencer drops, all-weather 9:16 UGC bundles, or on-location model casting.',
+    ctaLabel: 'Request Intro Meeting',
     accentBg: '#35445f',
     accentText: '#ffffff',
   },
   'login-creator': {
-    eyebrow: 'Creator Portal',
-    title: 'Log in as a Creator',
-    subtitle: 'Access your active brand campaigns, My Page links, and payout ledger.',
-    ctaLabel: 'Log in to Creator Dashboard',
+    eyebrow: 'Creator Representation',
+    title: 'Apply as a SportIN Creator or Model',
+    subtitle:
+      'Share your social handle, riding discipline, and competition goals. Every profile is reviewed personally by our Skurup team within 2–3 business days.',
+    ctaLabel: 'Submit Creator Profile',
     accentBg: '#d391bd',
     accentText: '#ffffff',
   },
   'login-brand': {
-    eyebrow: 'Brand Portal',
-    title: 'Log in as Brand',
-    subtitle: 'Review live campaign ROAS, creator applications, and conversion reports.',
-    ctaLabel: 'Log in to Brand Suite',
+    eyebrow: 'Brand Partnerships',
+    title: 'Request a Brand Campaign Shortlist',
+    subtitle:
+      'Access Nordic and European riders achieving 4.8% avg engagement and up to 3.9x tracked ROAS on seasonal launches.',
+    ctaLabel: 'Request Brand Shortlist',
     accentBg: '#35445f',
     accentText: '#ffffff',
   },
   contact: {
-    eyebrow: 'Local Support',
-    title: 'Contact your local SportIN Sweden team',
-    subtitle: 'Select an office and share how we can help with your creator or brand inquiries.',
-    ctaLabel: 'Send Message',
+    eyebrow: 'Direct Studio Contact · Skurup',
+    title: 'Contact SportIN Sweden directly',
+    subtitle:
+      'Reach founder Sofia Wugk Tofält and our studio team at Annavälla 125, Skurup. Weekday response guaranteed within 24 hours.',
+    ctaLabel: 'Send Studio Inquiry',
     accentBg: '#ffc5ec',
     accentText: '#3a0422',
   },
 };
 
+const CREATOR_DISCIPLINES = [
+  'Show Jumping',
+  'Dressage',
+  'Icelandic Horse',
+  'All-Weather UGC Creator',
+  'Horse-Savvy Model',
+  'Wider Sport / Endurance',
+];
+
+const BRAND_CAMPAIGN_TYPES = [
+  'Creator / Influencer Launch',
+  'All-Weather 9:16 UGC Package',
+  'Horse-Savvy Model Casting',
+  'Multi-Month Ambassadorship',
+  'Wider Sport & Wellness Activation',
+];
+
 export function MetapicModal({ flow, onClose, onSwitchFlow }: MetapicModalProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [handleOrCompany, setHandleOrCompany] = useState('');
-  const [market, setMarket] = useState('Stockholm');
+  const [focusArea, setFocusArea] = useState(CREATOR_DISCIPLINES[0]);
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
+  const isCreatorFlow = flow === 'signup-creator' || flow === 'login-creator';
+
   useEffect(() => {
     setSubmitted(false);
-  }, [flow]);
+    setFocusArea(isCreatorFlow ? CREATOR_DISCIPLINES[0] : BRAND_CAMPAIGN_TYPES[0]);
+  }, [flow, isCreatorFlow]);
 
   useEffect(() => {
     if (!flow) return;
@@ -101,19 +124,19 @@ export function MetapicModal({ flow, onClose, onSwitchFlow }: MetapicModalProps)
 
     try {
       const existing = JSON.parse(
-        localStorage.getItem('metapic_submissions_v1') || '[]'
+        localStorage.getItem('sportin_inquiries_v1') || '[]'
       );
       existing.unshift({
         flow,
         name: name.trim(),
         email: email.trim(),
         handleOrCompany: handleOrCompany.trim(),
-        market,
+        focusArea,
         message: message.trim(),
         createdAt: new Date().toISOString(),
       });
       localStorage.setItem(
-        'metapic_submissions_v1',
+        'sportin_inquiries_v1',
         JSON.stringify(existing.slice(0, 20))
       );
     } catch {
@@ -124,8 +147,7 @@ export function MetapicModal({ flow, onClose, onSwitchFlow }: MetapicModalProps)
   };
 
   const meta = flow ? FLOW_META[flow] : null;
-  const isLogin = flow === 'login-creator' || flow === 'login-brand';
-  const isCreator = flow === 'signup-creator' || flow === 'login-creator';
+  const focusOptions = isCreatorFlow ? CREATOR_DISCIPLINES : BRAND_CAMPAIGN_TYPES;
 
   return (
     <AnimatePresence>
@@ -139,7 +161,7 @@ export function MetapicModal({ flow, onClose, onSwitchFlow }: MetapicModalProps)
           className="fixed inset-0 z-[999999] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
-          aria-labelledby="metapic-modal-title"
+          aria-labelledby="sportin-modal-title"
         >
           <motion.div
             initial={{ opacity: 0, y: 18, scale: 0.97 }}
@@ -147,7 +169,7 @@ export function MetapicModal({ flow, onClose, onSwitchFlow }: MetapicModalProps)
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[520px] bg-white text-black rounded-[1.75rem] shadow-2xl overflow-hidden border border-black/10"
+            className="w-full max-w-[540px] bg-white text-black rounded-[1.75rem] shadow-2xl overflow-hidden border border-black/10"
           >
             {/* Header Bar */}
             <div className="bg-black text-white px-6 py-5 flex items-center justify-between">
@@ -169,23 +191,23 @@ export function MetapicModal({ flow, onClose, onSwitchFlow }: MetapicModalProps)
                   type="button"
                   onClick={() => onSwitchFlow('signup-creator')}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                    flow === 'signup-creator'
+                    flow === 'signup-creator' || flow === 'login-creator'
                       ? 'bg-[#d391bd] text-white'
                       : 'bg-[#f6f8ff] text-[#35445f] hover:bg-[#dde2ff]'
                   }`}
                 >
-                  Creator Sign up
+                  For Creators
                 </button>
                 <button
                   type="button"
                   onClick={() => onSwitchFlow('signup-brand')}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                    flow === 'signup-brand'
+                    flow === 'signup-brand' || flow === 'login-brand'
                       ? 'bg-[#35445f] text-white'
                       : 'bg-[#f6f8ff] text-[#35445f] hover:bg-[#dde2ff]'
                   }`}
                 >
-                  Brand Sign up
+                  For Brands
                 </button>
                 <button
                   type="button"
@@ -196,7 +218,18 @@ export function MetapicModal({ flow, onClose, onSwitchFlow }: MetapicModalProps)
                       : 'bg-[#f6f8ff] text-[#35445f] hover:bg-[#dde2ff]'
                   }`}
                 >
-                  Book a Demo
+                  Book Meeting
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSwitchFlow('contact')}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                    flow === 'contact'
+                      ? 'bg-[#ffc5ec] text-[#3a0422]'
+                      : 'bg-[#f6f8ff] text-[#35445f] hover:bg-[#dde2ff]'
+                  }`}
+                >
+                  Skurup Studio
                 </button>
               </div>
 
@@ -204,11 +237,12 @@ export function MetapicModal({ flow, onClose, onSwitchFlow }: MetapicModalProps)
                 <div className="bg-[#f6f8ff] rounded-2xl p-6 text-center space-y-3">
                   <CheckCircle2 className="w-10 h-10 text-[#35445f] mx-auto" />
                   <h3 className="text-xl font-semibold text-black">
-                    {isLogin ? 'Signed in to preview portal' : 'Request received'}
+                    Inquiry sent to SportIN Sweden
                   </h3>
                   <p className="text-sm text-[#4d4d4d] leading-relaxed">
-                    Thank you{name ? `, ${name}` : ''}. Our {market} team has registered{' '}
-                    <span className="font-semibold text-black">{email}</span> and will reach out shortly.
+                    Thank you{name ? `, ${name}` : ''}. Founder {SPORTIN_AGENCY.founder} and our Skurup studio have received your{' '}
+                    <span className="font-semibold text-black">{focusArea}</span> details from{' '}
+                    <span className="font-semibold text-black">{email}</span> and will reply within 24 hours on weekdays.
                   </p>
                   <button
                     type="button"
@@ -221,11 +255,9 @@ export function MetapicModal({ flow, onClose, onSwitchFlow }: MetapicModalProps)
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <p className="text-xs font-semibold text-[#35445f]">
-                      {meta.eyebrow}
-                    </p>
+                    <p className="text-xs font-semibold text-[#35445f]">{meta.eyebrow}</p>
                     <h3
-                      id="metapic-modal-title"
+                      id="sportin-modal-title"
                       className="text-2xl font-semibold tracking-tight text-black mt-1"
                     >
                       {meta.title}
@@ -235,7 +267,7 @@ export function MetapicModal({ flow, onClose, onSwitchFlow }: MetapicModalProps)
                     </p>
                   </div>
 
-                  {!isLogin && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label
                         htmlFor="modal-name"
@@ -249,110 +281,117 @@ export function MetapicModal({ flow, onClose, onSwitchFlow }: MetapicModalProps)
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder={isCreator ? 'Sofia Lindqvist' : 'Alex Bergström'}
+                        placeholder={isCreatorFlow ? 'Ebba Nilsson' : 'Sofia Lindberg'}
                         className="w-full px-4 py-2.5 rounded-xl bg-[#f9f9f9] border border-stone-200 text-sm text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35445f]"
                       />
                     </div>
-                  )}
+
+                    <div>
+                      <label
+                        htmlFor="modal-email"
+                        className="block text-xs font-semibold text-black mb-1.5"
+                      >
+                        {isCreatorFlow ? 'Email address' : 'Work email'}
+                      </label>
+                      <input
+                        id="modal-email"
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder={isCreatorFlow ? 'rider@studio.se' : 'marketing@brand.se'}
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#f9f9f9] border border-stone-200 text-sm text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35445f]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label
+                        htmlFor="modal-handle"
+                        className="block text-xs font-semibold text-black mb-1.5"
+                      >
+                        {isCreatorFlow ? 'Instagram / TikTok Handle' : 'Brand / Company Name'}
+                      </label>
+                      <input
+                        id="modal-handle"
+                        type="text"
+                        required
+                        value={handleOrCompany}
+                        onChange={(e) => setHandleOrCompany(e.target.value)}
+                        placeholder={isCreatorFlow ? '@yourhandle' : 'Equestrian Label AB'}
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#f9f9f9] border border-stone-200 text-sm text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35445f]"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="modal-focus"
+                        className="block text-xs font-semibold text-black mb-1.5"
+                      >
+                        {isCreatorFlow ? 'Discipline / Vertical' : 'Campaign Focus'}
+                      </label>
+                      <select
+                        id="modal-focus"
+                        value={focusArea}
+                        onChange={(e) => setFocusArea(e.target.value)}
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#f9f9f9] border border-stone-200 text-sm text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35445f]"
+                      >
+                        {focusOptions.map((option) => (
+                          <option key={option} value={option}>
+                            {option}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
 
                   <div>
                     <label
-                      htmlFor="modal-email"
+                      htmlFor="modal-message"
                       className="block text-xs font-semibold text-black mb-1.5"
                     >
-                      {isCreator ? 'Email address' : 'Work email'}
+                      {isCreatorFlow
+                        ? 'Achievements, stable base & goals'
+                        : 'Campaign timeline, products & target market'}
                     </label>
-                    <input
-                      id="modal-email"
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder={isCreator ? 'creator@studio.se' : 'marketing@brand.com'}
+                    <textarea
+                      id="modal-message"
+                      rows={3}
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder={
+                        isCreatorFlow
+                          ? 'Tell us about your riding background, audience, and dream partner brands...'
+                          : 'Share launch dates, preferred formats (Reels, UGC, Casting), or target regions...'
+                      }
                       className="w-full px-4 py-2.5 rounded-xl bg-[#f9f9f9] border border-stone-200 text-sm text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35445f]"
                     />
                   </div>
 
-                  {isLogin ? (
-                    <div>
-                      <label
-                        htmlFor="modal-password"
-                        className="block text-xs font-semibold text-black mb-1.5"
+                  {/* Direct Skurup Contact Strip */}
+                  <div className="rounded-xl bg-[#f9f9fb] border border-black/5 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#4d4d4d]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-[#35445f]" />
+                      {SPORTIN_AGENCY.address}
+                    </span>
+                    <span className="inline-flex items-center gap-3">
+                      <a
+                        href={`mailto:${SPORTIN_AGENCY.email}`}
+                        className="inline-flex items-center gap-1 text-[#35445f] font-medium hover:underline"
                       >
-                        Password
-                      </label>
-                      <input
-                        id="modal-password"
-                        type="password"
-                        required
-                        minLength={6}
-                        placeholder="••••••••"
-                        className="w-full px-4 py-2.5 rounded-xl bg-[#f9f9f9] border border-stone-200 text-sm text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35445f]"
-                      />
-                    </div>
-                  ) : (
-                    <>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                          <label
-                            htmlFor="modal-handle"
-                            className="block text-xs font-semibold text-black mb-1.5"
-                          >
-                            {isCreator ? 'Instagram / TikTok Handle' : 'Brand / Company'}
-                          </label>
-                          <input
-                            id="modal-handle"
-                            type="text"
-                            required
-                            value={handleOrCompany}
-                            onChange={(e) => setHandleOrCompany(e.target.value)}
-                            placeholder={isCreator ? '@yourhandle' : 'Brand AB'}
-                            className="w-full px-4 py-2.5 rounded-xl bg-[#f9f9f9] border border-stone-200 text-sm text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35445f]"
-                          />
-                        </div>
-
-                        <div>
-                          <label
-                            htmlFor="modal-market"
-                            className="block text-xs font-semibold text-black mb-1.5"
-                          >
-                            Local Office / Market
-                          </label>
-                          <select
-                            id="modal-market"
-                            value={market}
-                            onChange={(e) => setMarket(e.target.value)}
-                            className="w-full px-4 py-2.5 rounded-xl bg-[#f9f9f9] border border-stone-200 text-sm text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35445f]"
-                          >
-                            {OFFICE_LOCATIONS.map((loc) => (
-                              <option key={loc.city} value={loc.city}>
-                                {loc.city}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-                      </div>
-
-                      {(flow === 'contact' || flow === 'book-demo') && (
-                        <div>
-                          <label
-                            htmlFor="modal-message"
-                            className="block text-xs font-semibold text-black mb-1.5"
-                          >
-                            Goals or message
-                          </label>
-                          <textarea
-                            id="modal-message"
-                            rows={3}
-                            value={message}
-                            onChange={(e) => setMessage(e.target.value)}
-                            placeholder="Share your target markets, timeline, or campaign questions..."
-                            className="w-full px-4 py-2.5 rounded-xl bg-[#f9f9f9] border border-stone-200 text-sm text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35445f]"
-                          />
-                        </div>
-                      )}
-                    </>
-                  )}
+                        <Mail className="w-3 h-3" />
+                        {SPORTIN_AGENCY.email}
+                      </a>
+                      <a
+                        href={`tel:${SPORTIN_AGENCY.phoneHref}`}
+                        className="inline-flex items-center gap-1 text-[#35445f] font-medium hover:underline"
+                      >
+                        <Phone className="w-3 h-3" />
+                        {SPORTIN_AGENCY.phoneDisplay}
+                      </a>
+                    </span>
+                  </div>
 
                   <button
                     type="submit"

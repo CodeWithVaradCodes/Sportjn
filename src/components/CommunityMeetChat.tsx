@@ -80,10 +80,10 @@ export function CommunityMeetChat({ onOpenModal }: CommunityMeetChatProps) {
   return (
     <>
       {/* SECTION 6: OUR CREATOR COMMUNITY (#reviews) */}
-      <section id="reviews" className="reviews">
+      <section id="reviews" className="reviews !h-auto">
         <div className="padding-global">
           <div className="w-layout-blockcontainer container-large w-container">
-            <div className="reviews__padding">
+            <div className="reviews__padding !relative !h-auto !pt-20 !pb-16 md:!pt-24 md:!pb-20">
               <div className="reviews__wr">
                 <div className="section-b-title is-center-mob">
                   <motion.h2
@@ -97,7 +97,7 @@ export function CommunityMeetChat({ onOpenModal }: CommunityMeetChatProps) {
                   </motion.h2>
                   <div className="mw-300">
                     <div className="p3-16-regular text-color-subtitle_whitebg">
-                      Real stories from the brands and creators we’ve supported
+                      Real stories from the Nordic riders, creators, and equestrian models represented by SportIN Sweden
                     </div>
                   </div>
                 </div>
@@ -161,12 +161,11 @@ export function CommunityMeetChat({ onOpenModal }: CommunityMeetChatProps) {
                           </div>
                         </div>
 
-                        <img
-                          src={story.brandLogo}
-                          alt={story.brandAlt}
-                          className={`reviews_lg ${story.isSmallBrand ? 'is-b' : ''}`}
-                        />
-                        <div className="reviews_name">{story.handle}</div>
+                        <div className="flex flex-col gap-0.5 mt-1">
+                          <div className="reviews_name !mt-0 font-semibold text-black">{story.name}</div>
+                          <div className="text-xs text-[#4d4d4d] font-medium">{story.handle} · {story.partner}</div>
+                          <div className="text-[11px] text-[#35445f] font-semibold">{story.specialty}</div>
+                        </div>
                       </div>
                     );
                   })}
@@ -230,8 +229,8 @@ export function CommunityMeetChat({ onOpenModal }: CommunityMeetChatProps) {
         </div>
       </section>
 
-      {/* SECTION 7: MEET YOUR LOCAL PARTNER AT METAPIC (#meet) */}
-      <section id="meet" className="meet">
+      {/* SECTION 7: MEET YOUR ROSTER & STUDIO AT SPORTIN SWEDEN (#meet) */}
+      <section id="meet" className="meet !mt-0">
         <div className="padding-global">
           <div className="w-layout-blockcontainer container-large w-container">
             <div className="meet__padding">
@@ -244,11 +243,11 @@ export function CommunityMeetChat({ onOpenModal }: CommunityMeetChatProps) {
                     transition={{ duration: 0.6 }}
                     className="section-title-48 text-color-black"
                   >
-                    Meet Your Local Partner at SportIN Sweden
+                    Meet Our Skurup Studio &amp; Nordic Roster
                   </motion.h2>
                   <div className="mw-374">
                     <div className="p3-16-regular text-color-subtitle_whitebg">
-                      Our talent managers are here to help you grow - wherever you are. Reach out directly in your local language
+                      Led from Skurup in southern Sweden by founder Sofia Wugk Tofält — connecting 45+ riders, UGC specialists, and models across the Nordics
                     </div>
                   </div>
                 </div>

@@ -1,23 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
 import { ModalFlowType } from '../data/metapicExactData';
+import { AppRoute } from './Footer';
 import { MetapicLogo } from './MetapicLogo';
 
 interface NavbarProps {
+  currentRoute: AppRoute;
   onOpenModal: (flow: ModalFlowType) => void;
+  onNavigate: (route: AppRoute, sectionId?: string) => void;
 }
 
 const LANGUAGES = [
   'English',
-  'German',
-  'Spanish',
-  'Polish',
   'Swedish',
-  'Italian',
-  'French',
+  'Danish',
+  'Norwegian',
+  'German',
   'Dutch',
 ];
 
-export function Navbar({ onOpenModal }: NavbarProps) {
+export function Navbar({ currentRoute, onOpenModal, onNavigate }: NavbarProps) {
   const [langOpen, setLangOpen] = useState(false);
   const [selectedLang, setSelectedLang] = useState('En');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -32,7 +33,6 @@ export function Navbar({ onOpenModal }: NavbarProps) {
   const lastScrollY = useRef(0);
   const langDropdownRef = useRef<HTMLDivElement | null>(null);
 
-  // Exact navscrollhide-1.0.0 behavior: hide on scroll down after hero, reveal on scroll up
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
@@ -70,23 +70,29 @@ export function Navbar({ onOpenModal }: NavbarProps) {
     }
   };
 
+  const handleLinkNav = (route: AppRoute, sectionId?: string) => {
+    setMobileMenuOpen(false);
+    onNavigate(route, sectionId);
+  };
+
   return (
     <>
-      {/* Mobile SportIN Sweden App Announcement Bar */}
+      {/* Mobile SportIN Sweden Studio Notice Bar */}
       {!appBannerDismissed && (
         <div
           id="mp-app-bar"
           className="md:hidden fixed top-0 left-0 right-0 z-[99999] flex items-center gap-[10px] px-3 h-[44px] bg-black text-white text-[13px] leading-[1.2] border-b border-white/10"
         >
           <span className="flex-1 min-w-0 whitespace-nowrap overflow-hidden text-ellipsis">
-            The SportIN Sweden App is here
+            SportIN Sweden · Skurup Equestrian &amp; Sport Agency
           </span>
-          <a
-            href="#footer"
-            className="flex-none inline-block px-4 py-1.5 rounded-full border-[1.5px] border-white text-white text-[13px] font-semibold no-underline"
+          <button
+            type="button"
+            onClick={() => onOpenModal('book-demo')}
+            className="flex-none inline-block px-3.5 py-1 rounded-full border-[1.5px] border-white bg-transparent text-white text-[12px] font-semibold cursor-pointer"
           >
-            Get the app
-          </a>
+            Book meeting
+          </button>
           <button
             type="button"
             onClick={dismissBanner}
@@ -105,6 +111,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
           transform: navHidden ? 'translateY(-110%)' : 'translateY(0)',
           transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.5s',
           top: !appBannerDismissed ? undefined : '0px',
+          backgroundColor: currentRoute !== '/' ? '#0a0a0c' : undefined,
         }}
       >
         <div role="banner" data-collapse="medium" className="nav w-nav">
@@ -112,8 +119,12 @@ export function Navbar({ onOpenModal }: NavbarProps) {
             <div className="nav__wrapper">
               {/* Brand Logo */}
               <a
-                href="#hero"
-                aria-current="page"
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleLinkNav('/', 'hero');
+                }}
+                aria-current={currentRoute === '/' ? 'page' : undefined}
                 className="nav__logo w-nav-brand w--current"
               >
                 <div className="logo w-embed flex items-center">
@@ -127,24 +138,36 @@ export function Navbar({ onOpenModal }: NavbarProps) {
                 className={`nav__menu-list w-nav-menu ${mobileMenuOpen ? 'is-open' : ''}`}
               >
                 <a
-                  href="#hero"
-                  aria-current="page"
+                  href="/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleLinkNav('/', 'hero');
+                  }}
+                  aria-current={currentRoute === '/' ? 'page' : undefined}
                   className="nav__logo is-menu w-nav-brand w--current"
                 >
                   <MetapicLogo variant="dark" className="h-[28px] w-auto object-contain" />
                 </a>
 
                 <a
-                  href="#hero"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="nav__link pink w-nav-link w--current"
+                  href="/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleLinkNav('/', 'hero');
+                  }}
+                  className={`nav__link w-nav-link ${
+                    currentRoute === '/' ? 'pink w--current' : ''
+                  }`}
                 >
                   Home
                 </a>
 
                 <a
-                  href="#about"
-                  onClick={() => setMobileMenuOpen(false)}
+                  href="/#about"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleLinkNav('/', 'about');
+                  }}
                   className="nav__link w-nav-link"
                 >
                   About
@@ -241,7 +264,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
                   )}
                 </div>
 
-                {/* Desktop Single Book a meeting CTA (matches reference screenshot) */}
+                {/* Desktop Single Book a meeting CTA */}
                 <div className="nav__manage-group mobhide hidden min-[992px]:flex items-center">
                   <button
                     type="button"

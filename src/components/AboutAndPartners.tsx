@@ -1,12 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
-import { COLLAB_STEPS, ModalFlowType, MP_ASSETS } from '../data/metapicExactData';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { MP_ASSETS, SPORTIN_AGENCY } from '../data/metapicExactData';
+import { PortalRoute, TwoDoorsPortal } from './TwoDoorsPortal';
 
 interface AboutAndPartnersProps {
-  onOpenModal: (flow: ModalFlowType) => void;
+  onNavigate: (route: PortalRoute) => void;
 }
 
-export function AboutAndPartners({ onOpenModal }: AboutAndPartnersProps) {
+export function AboutAndPartners({ onNavigate }: AboutAndPartnersProps) {
   const partnersRef = useRef<HTMLElement | null>(null);
   const { scrollYProgress: partnersProgress } = useScroll({
     target: partnersRef,
@@ -16,47 +17,9 @@ export function AboutAndPartners({ onOpenModal }: AboutAndPartnersProps) {
   const pill2Width = useTransform(partnersProgress, [0.2, 0.72], ['0rem', '8.6875rem']);
   const wordOpacity = useTransform(partnersProgress, [0, 0.7], [0.22, 1]);
 
-  // Desktop 300vh sticky scroll-driven #collaboration
-  const collabRef = useRef<HTMLElement | null>(null);
-  const { scrollYProgress: collabProgress } = useScroll({
-    target: collabRef,
-    offset: ['start start', 'end end'],
-  });
-  const [activeStep, setActiveStep] = useState(0);
-  const [mobileStep, setMobileStep] = useState(0);
-  const [progressPct, setProgressPct] = useState(33.3);
-
-  useMotionValueEvent(collabProgress, 'change', (v) => {
-    setProgressPct(Math.max(8, Math.min(100, v * 100)));
-    if (v < 0.34) setActiveStep(0);
-    else if (v < 0.68) setActiveStep(1);
-    else setActiveStep(2);
-  });
-
-  // Auto-advance subtle dot timer only when untouched on mobile
-  useEffect(() => {
-    const id = setInterval(() => {
-      setMobileStep((s) => (s + 1) % COLLAB_STEPS.length);
-    }, 6000);
-    return () => clearInterval(id);
-  }, []);
-
-  const jumpToStep = (idx: number) => {
-    setActiveStep(idx);
-    const el = collabRef.current;
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
-    const targetScroll = top + scrollable * (idx === 0 ? 0.08 : idx === 1 ? 0.5 : 0.92);
-    window.scrollTo({ top: targetScroll, behavior: 'smooth' });
-  };
-
-  const currentCollab = COLLAB_STEPS[activeStep];
-  const currentMobile = COLLAB_STEPS[mobileStep];
-
   return (
     <>
-      {/* SECTION 3: ABOUT (The Platform Where Content Meets Performance) */}
+      {/* SECTION 3: ABOUT (Real SportIN Sweden Agency Positioning) */}
       <section id="about" className="about">
         <div className="padding-global">
           <div className="w-layout-blockcontainer container-large w-container">
@@ -70,40 +33,40 @@ export function AboutAndPartners({ onOpenModal }: AboutAndPartnersProps) {
                     transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                     className="section-title-48"
                   >
-                    The Platform Where Content Meets Performance
+                    Where Horsemanship Meets Measurable Performance
                   </motion.h2>
                   <div className="head-wr">
                     <div className="p3-16-regular text-color-subtitle_whitebg">
-                      Empowering creators to earn from their influence. Helping brands grow through real connections and transparent results.
+                      Founded in {SPORTIN_AGENCY.foundedYear} in Skurup by elite rider {SPORTIN_AGENCY.founder} ({SPORTIN_AGENCY.legalEntity}). Specialized talent representation, UGC production, and horse-savvy casting.
                     </div>
                   </div>
                 </div>
 
-                {/* Exact .about__content expanding dual flex items */}
+                {/* Dual Expanding Cards: For Brands & For Creators */}
                 <div className="w-layout-hflex about__content">
                   {/* Card 1: For Brands */}
                   <div className="about__item is-1">
                     <div className="item-btn-cursor is-about">
                       <button
                         type="button"
-                        onClick={() => onOpenModal('book-demo')}
+                        onClick={() => onNavigate('/for-brands')}
                         className="btn pink-with-dot w-inline-block border-0 cursor-pointer"
                       >
-                        <div>Get Started</div>
+                        <div>Explore For Brands</div>
                       </button>
                     </div>
                     <a
-                      href="#why"
+                      href="/for-brands"
                       onClick={(e) => {
                         e.preventDefault();
-                        onOpenModal('book-demo');
+                        onNavigate('/for-brands');
                       }}
                       className="about__b-link w-inline-block"
                     >
                       <div className="about__item-wr">
                         <img
                           src={MP_ASSETS.aboutBrandsImg}
-                          alt="For Brands campaign creative on SportIN Sweden"
+                          alt="For Brands equestrian campaign production on SportIN Sweden"
                           className="img-about"
                         />
                         <div className="about__item-bg">
@@ -121,11 +84,11 @@ export function AboutAndPartners({ onOpenModal }: AboutAndPartnersProps) {
                             <div className="about__item-group">
                               <div className="about__item-b">
                                 <h3 className="about__item-title">
-                                  Scale with trusted voices
+                                  Launch with riders who actually convert
                                 </h3>
                               </div>
                               <p className="p3-16-regular">
-                                Run creator campaigns with full transparency, measurable ROI, and creators who actually convert.
+                                Shortlists in 2–3 business days, {SPORTIN_AGENCY.metrics.avgEngagement} avg campaign engagement, and {SPORTIN_AGENCY.metrics.ugcAssetsDelivered} ad-ready equestrian &amp; sport assets.
                               </p>
                             </div>
                           </div>
@@ -139,24 +102,24 @@ export function AboutAndPartners({ onOpenModal }: AboutAndPartnersProps) {
                     <div className="item-btn-cursor is-about">
                       <button
                         type="button"
-                        onClick={() => onOpenModal('signup-creator')}
+                        onClick={() => onNavigate('/for-creators')}
                         className="btn white-with-dot w-inline-block border-0 cursor-pointer"
                       >
-                        <div>Get Started</div>
+                        <div>Explore For Creators</div>
                       </button>
                     </div>
                     <a
-                      href="#collaboration"
+                      href="/for-creators"
                       onClick={(e) => {
                         e.preventDefault();
-                        onOpenModal('signup-creator');
+                        onNavigate('/for-creators');
                       }}
                       className="about__b-link w-inline-block"
                     >
                       <div className="about__item-wr">
                         <img
                           src={MP_ASSETS.aboutCreatorsImg}
-                          alt="For Creators on SportIN Sweden"
+                          alt="For Creators on SportIN Sweden roster"
                           className="img-about"
                         />
                         <div className="about__item-bg">
@@ -174,11 +137,11 @@ export function AboutAndPartners({ onOpenModal }: AboutAndPartnersProps) {
                             <div className="about__item-group">
                               <div className="about__item-b">
                                 <h3 className="about__item-title">
-                                  Monetize with authenticity
+                                  Grow your rider career with protection
                                 </h3>
                               </div>
                               <p className="p3-16-regular">
-                                Share what you love and get paid for the impact you make — every click, every post, every time
+                                Proactive Nordic pitching, {SPORTIN_AGENCY.metrics.contractValueGrowth} Year-1 contract value growth, and fair fee &amp; exclusivity terms around your competition calendar.
                               </p>
                             </div>
                           </div>
@@ -193,7 +156,7 @@ export function AboutAndPartners({ onOpenModal }: AboutAndPartnersProps) {
         </div>
       </section>
 
-      {/* SECTION 4: PARTNERS KINETIC SCRUB TEXT WITH ANIMATED SPAN PILLS (#partners) */}
+      {/* SECTION 4: KINETIC SCRUB TEXT WITH ANIMATED SPAN PILLS — "SportIN Sweden" replacing "three simple steps" */}
       <section id="partners" ref={partnersRef} className="partners">
         <div className="padding-global">
           <div className="w-layout-blockcontainer container-865 w-container">
@@ -229,7 +192,7 @@ export function AboutAndPartners({ onOpenModal }: AboutAndPartnersProps) {
                 >
                   <motion.div style={{ opacity: wordOpacity }} className="partners__title">
                     <span>in</span>
-                    <span className="gradient-1">come – in just</span>
+                    <span className="gradient-1">come — powered</span>
                   </motion.div>
                   <motion.div
                     style={{ width: pill2Width }}
@@ -238,7 +201,7 @@ export function AboutAndPartners({ onOpenModal }: AboutAndPartnersProps) {
                     <div className="span-bg-2" />
                   </motion.div>
                   <motion.div style={{ opacity: wordOpacity }} className="partners__title">
-                    three
+                    by
                   </motion.div>
                 </motion.div>
 
@@ -250,7 +213,7 @@ export function AboutAndPartners({ onOpenModal }: AboutAndPartnersProps) {
                   className="partners__text-b _3"
                 >
                   <motion.div style={{ opacity: wordOpacity }} className="partners__title">
-                    simple steps
+                    <span className="gradient-1">SportIN Sweden</span>
                   </motion.div>
                 </motion.div>
               </div>
@@ -259,194 +222,8 @@ export function AboutAndPartners({ onOpenModal }: AboutAndPartnersProps) {
         </div>
       </section>
 
-      {/* SECTION 5A: DESKTOP STICKY 300VH THREE-STEP COLLABORATION (#collaboration) */}
-      <section id="collaboration" ref={collabRef} className="collab is-dsktop">
-        <div className="padding-global is-collab sticky top-0 h-screen">
-          <div className="w-layout-blockcontainer container-large w-container h-full">
-            <div className="collab__wr">
-              <div className="collab_text-wr">
-                <div className="collab_top">
-                  <div className="collab__cont is-1">
-                    <div className="mw-424">
-                      <h2 className="collab__title">{currentCollab.title}</h2>
-                    </div>
-                    <div className="mw-238">
-                      <p className="p3-16-regular is-collab">
-                        {currentCollab.description}
-                      </p>
-                    </div>
-                    <div className="c-slider__btn _2">
-                      <button
-                        type="button"
-                        onClick={() => onOpenModal('signup-creator')}
-                        className="btn with-dot is-progress w-inline-block border-0 cursor-pointer"
-                      >
-                        <div>Get Started</div>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Exact Progress Bar with Clickable 01 / 02 / 03 */}
-              <div className="collab__bar">
-                <div className="progress">
-                  <div className="progress__top-flex">
-                    {COLLAB_STEPS.map((step, idx) => {
-                      const active = activeStep === idx;
-                      return (
-                        <button
-                          key={step.num}
-                          type="button"
-                          onClick={() => jumpToStep(idx)}
-                          className={`div-block _${idx + 1} bg-transparent border-0 text-left cursor-pointer`}
-                        >
-                          <div className={`progress__top-wr _${idx + 1}`}>
-                            <div
-                              className="progress__top-active"
-                              style={{ opacity: active ? 1 : 0.35 }}
-                            >
-                              {step.num} {step.shortLabel}
-                            </div>
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <div className="collab_pogress-wr">
-                    <div
-                      className="progress__line"
-                      style={{
-                        width: `${Math.max(progressPct, ((activeStep + 1) / 3) * 33.3)}%`,
-                        transition: 'width 0.3s ease',
-                      }}
-                    />
-                  </div>
-                </div>
-
-                <div className="c-slider__btn _1">
-                  <button
-                    type="button"
-                    onClick={() => onOpenModal('signup-creator')}
-                    className="btn with-dot is-progress w-inline-block border-0 cursor-pointer"
-                  >
-                    <div>Get Started</div>
-                  </button>
-                </div>
-              </div>
-
-              {/* Exact Phone Frame + Layered App Screen Images */}
-              <div className="collab__img">
-                <div className="collab__img-rel">
-                  <img
-                    src={MP_ASSETS.phoneFrame}
-                    alt="Phone Frame"
-                    className="img-100--h is-chat _1"
-                  />
-                  <div className="collab__img-wrap">
-                    {COLLAB_STEPS.map((step, idx) => (
-                      <div
-                        key={step.num}
-                        className={`collab__img-abs ${idx === 0 ? '_1' : ''}`}
-                        style={{
-                          opacity: activeStep === idx ? 1 : 0,
-                          transition: 'opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1)',
-                          pointerEvents: activeStep === idx ? 'auto' : 'none',
-                        }}
-                      >
-                        <img
-                          src={step.phoneScreen}
-                          alt={step.phoneAlt}
-                          className="img-100--cover"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 5B: MOBILE COLLAB SLIDER (.collab_mobile) */}
-      <section className="collab_mobile">
-        <div className="padding-global">
-          <div className="w-layout-blockcontainer container-large w-container">
-            <div className="collab__wr-2">
-              <div className="c-slider w-slider" style={{ height: 'auto' }}>
-                <div className="collab__cont-2">
-                  <div className="mw-424-2 _1">
-                    <h2 className="collab__title-2">{currentMobile.title}</h2>
-                  </div>
-                  <div className="mw-238-2 is-collab">
-                    <p className="p3-16-regular is-collab">
-                      {currentMobile.description}
-                    </p>
-                  </div>
-                  <div className="c-slider__btn _2">
-                    <button
-                      type="button"
-                      onClick={() => onOpenModal('signup-creator')}
-                      className="btn-3 with-dot is-progress w-inline-block border-0 cursor-pointer"
-                    >
-                      <div>Get Started</div>
-                    </button>
-                  </div>
-                </div>
-
-                {/* Mobile Dots & Arrows */}
-                <div className="flex items-center justify-between gap-2 my-4">
-                  <button
-                    type="button"
-                    aria-label="Previous step"
-                    onClick={() =>
-                      setMobileStep((s) => (s - 1 + COLLAB_STEPS.length) % COLLAB_STEPS.length)
-                    }
-                    className="w-10 h-10 rounded-full bg-white flex items-center justify-center border-0 cursor-pointer"
-                  >
-                    <img src={MP_ASSETS.leftArrow} alt="Prev" className="w-4 h-4 object-contain" />
-                  </button>
-
-                  <div className="flex items-center gap-2">
-                    {COLLAB_STEPS.map((st, idx) => (
-                      <button
-                        key={st.num}
-                        type="button"
-                        onClick={() => setMobileStep(idx)}
-                        className={`px-3 py-1.5 rounded-full text-xs font-semibold border-0 cursor-pointer ${
-                          mobileStep === idx
-                            ? 'bg-black text-white'
-                            : 'bg-white/70 text-[#35445f]'
-                        }`}
-                      >
-                        {mobileStep === idx ? st.shortLabel : st.num}
-                      </button>
-                    ))}
-                  </div>
-
-                  <button
-                    type="button"
-                    aria-label="Next step"
-                    onClick={() => setMobileStep((s) => (s + 1) % COLLAB_STEPS.length)}
-                    className="w-10 h-10 rounded-full bg-white flex items-center justify-center border-0 cursor-pointer"
-                  >
-                    <img src={MP_ASSETS.rightArrow} alt="Next" className="w-4 h-4 object-contain" />
-                  </button>
-                </div>
-
-                <div className="mx-auto max-w-[290px] relative">
-                  <img
-                    src={currentMobile.phoneScreen}
-                    alt={currentMobile.phoneAlt}
-                    className="w-full rounded-[2rem] shadow-lg"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* SECTION 5: TWO ANIMATED DOORS (For Creators / For Brands Portal) */}
+      <TwoDoorsPortal onNavigate={onNavigate} />
     </>
   );
 }

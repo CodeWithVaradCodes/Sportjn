@@ -77,56 +77,70 @@ function CountUpValue({
   );
 }
 
-const FEED_METRICS = [
+interface FeedMetric {
+  id: string;
+  label: string;
+  target: number;
+  decimals: number;
+  prefix?: string;
+  suffix?: string;
+  delta: string;
+  barWidth: string;
+  accent: string;
+  bgTint: string;
+  side: string;
+}
+
+const FEED_METRICS: FeedMetric[] = [
   {
     id: 'engagement',
-    label: 'Engagement',
-    target: 8.6,
+    label: 'Avg Engagement',
+    target: 4.8,
     decimals: 1,
     suffix: '%',
-    delta: '+142% vs benchmark',
+    delta: '6.1% peak campaign drop',
     barWidth: '86%',
     accent: '#d391bd',
     bgTint: 'rgba(255, 197, 236, 0.28)',
     side: 'left-top',
   },
   {
-    id: 'sales',
-    label: 'Campaign Sales',
-    target: 24890,
-    prefix: '€',
+    id: 'roster',
+    label: 'Represented Roster',
+    target: 45,
+    suffix: '+',
     decimals: 0,
-    delta: '1,840 tracked orders',
-    barWidth: '92%',
+    delta: 'Riders, UGC & models',
+    barWidth: '90%',
     accent: '#35445f',
     bgTint: 'rgba(179, 190, 235, 0.28)',
     side: 'right-top',
   },
   {
-    id: 'reach',
-    label: 'Creator Reach',
-    target: 482,
-    suffix: 'K',
+    id: 'assets',
+    label: 'Assets Delivered',
+    target: 180,
+    suffix: '+',
     decimals: 0,
-    delta: 'Instagram & Reels',
-    barWidth: '79%',
+    delta: '9:16 Reels & paid social',
+    barWidth: '84%',
     accent: '#18181b',
     bgTint: 'rgba(221, 226, 255, 0.45)',
     side: 'left-bottom',
   },
   {
-    id: 'clicks',
-    label: 'Link Conversions',
-    target: 4.9,
-    suffix: '% CTR',
+    id: 'roas',
+    label: 'Tracked ROAS',
+    target: 3.9,
+    suffix: 'x',
     decimals: 1,
-    delta: '31,420 brand visits',
-    barWidth: '84%',
+    delta: 'Equestrian Stockholm drop',
+    barWidth: '88%',
     accent: '#d391bd',
     bgTint: 'rgba(255, 197, 236, 0.24)',
     side: 'right-bottom',
   },
-] as const;
+];
 
 export function PhoneFeedScreen({ stage }: { stage: FeedStage }) {
   const showSplash = stage === 'splash';
@@ -266,13 +280,13 @@ export function PhoneFeedScreen({ stage }: { stage: FeedStage }) {
                   </div>
                 </div>
 
-                {/* Partner Brand Stories Row */}
+                {/* Partner Brand & Creator Stories Row */}
                 <div className="flex items-center gap-2 px-3 py-1.5 border-b border-black/5 overflow-hidden">
                   {[
-                    { name: 'PS', active: true },
-                    { name: 'Hansbo', active: true },
+                    { name: 'ES', active: true },
+                    { name: 'Ebba', active: true },
+                    { name: 'Nellie', active: false },
                     { name: 'Uhip', active: false },
-                    { name: 'Ariat', active: false },
                   ].map((s) => (
                     <div key={s.name} className="flex flex-col items-center gap-0.5 shrink-0">
                       <div
@@ -296,13 +310,13 @@ export function PhoneFeedScreen({ stage }: { stage: FeedStage }) {
                 {/* Active Partner Brand Post Header */}
                 <div className="flex items-center justify-between px-3 py-1.5">
                   <div className="flex items-center gap-1.5">
-                    <div className="w-5 h-5 rounded-full bg-[#18181b] text-white flex items-center justify-center text-[6px] font-serif italic font-bold">
-                      PS
+                    <div className="w-5 h-5 rounded-full bg-[#18181b] text-white flex items-center justify-center text-[6px] font-serif font-bold">
+                      ES
                     </div>
                     <div className="leading-tight">
                       <div className="flex items-center gap-1">
                         <span className="text-[8.5px] font-bold text-black">
-                          psofsweden
+                          equestrianstockholm
                         </span>
                         <span className="w-2.5 h-2.5 rounded-full bg-[#3897f0] text-white inline-flex items-center justify-center text-[5px]">
                           ✓
@@ -320,16 +334,16 @@ export function PhoneFeedScreen({ stage }: { stage: FeedStage }) {
                 <div className="relative mx-2.5 rounded-lg overflow-hidden aspect-[4/4.05] bg-zinc-100">
                   <img
                     src={MP_ASSETS.prodPhoto1}
-                    alt="PS of Sweden creator collaboration"
+                    alt="Equestrian Stockholm x SportIN Sweden collaboration"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute bottom-1.5 left-1.5 right-1.5 bg-black/75 backdrop-blur-sm text-white rounded-md px-2 py-1 flex items-center justify-between">
                     <div className="flex items-center gap-1 text-[7px] font-medium">
                       <ShoppingBag className="w-2.5 h-2.5 text-[#ffc5ec]" />
-                      <span>Autumn Equestrian Drop</span>
+                      <span>Nordic Drop · Skåne Roster</span>
                     </div>
                     <span className="text-[6.5px] font-bold text-[#ffc5ec]">
-                      +8.6% ER
+                      6.1% ER
                     </span>
                   </div>
                 </div>
@@ -351,11 +365,11 @@ export function PhoneFeedScreen({ stage }: { stage: FeedStage }) {
                     <Bookmark className="w-3.5 h-3.5" />
                   </div>
                   <div className="mt-1 text-[8px] font-bold text-black">
-                    14,820 likes
+                    420K+ organic views
                   </div>
                   <div className="text-[7px] text-zinc-700 leading-snug line-clamp-2">
-                    <span className="font-semibold text-black">psofsweden</span>{' '}
-                    Creator campaign powered by @sportinsweden.se
+                    <span className="font-semibold text-black">equestrianstockholm</span>{' '}
+                    Autumn drop with @ebbanilsson & @sofijaarvidsson via @sportinsweden.se
                   </div>
                 </div>
               </div>
@@ -456,9 +470,9 @@ function GlassMetricCard({
               <CountUpValue
                 target={metric.target}
                 active={isReady}
-                prefix={'prefix' in metric ? metric.prefix : ''}
+                prefix={metric.prefix ?? ''}
                 decimals={metric.decimals}
-                suffix={'suffix' in metric ? metric.suffix : ''}
+                suffix={metric.suffix ?? ''}
               />
             </motion.div>
           )}

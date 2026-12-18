@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useInView, useScroll, useTransform } from 'framer-motion';
-import { ModalFlowType, MP_ASSETS } from '../data/metapicExactData';
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { ModalFlowType, MP_ASSETS, SPORTIN_AGENCY } from '../data/metapicExactData';
 import { PartnerLogosMarquee } from './PartnerLogosMarquee';
 import {
   FeedMetricsOverlay,
@@ -12,9 +12,10 @@ interface MetapicHeroProps {
   onOpenModal: (flow: ModalFlowType) => void;
 }
 
-const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
+  const prefersReduced = useReducedMotion();
   const productSectionRef = useRef<HTMLElement | null>(null);
   const inProductView = useInView(productSectionRef, { amount: 0.25 });
   const [feedStage, setFeedStage] = useState<FeedStage>('splash');
@@ -75,17 +76,34 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
             <div className="hero__padding !pt-[9.5vh] md:!pt-[11vh]">
               <div className="hero__wr !justify-start gap-3.5 md:gap-4">
                 <div className="hero__b-top">
-                  <h1 className="hero__title">
-                    Where Creators and Brands Grow Together
-                  </h1>
-
-                  <div className="margin-top is-hero">
-                    <div className="p3-16-regular">
-                      Join 100,000+ creators and trusted brands boosting their reach through performance-driven collaboration
-                    </div>
+                  <div className="overflow-hidden">
+                    <motion.h1
+                      initial={prefersReduced ? false : { opacity: 0, y: 36 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.72, ease: EASE_OUT }}
+                      className="hero__title"
+                    >
+                      Where Equestrian Voices and Brands Grow Together
+                    </motion.h1>
                   </div>
 
-                  <div className="margin-top margin-1-5rem">
+                  <motion.div
+                    initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.65, delay: 0.14, ease: EASE_OUT }}
+                    className="margin-top is-hero"
+                  >
+                    <div className="p3-16-regular">
+                      Representing {SPORTIN_AGENCY.metrics.representedCreators} contracted riders, UGC creators, and horse-savvy models delivering {SPORTIN_AGENCY.metrics.avgEngagement} average engagement across {SPORTIN_AGENCY.metrics.ugcAssetsDelivered} Nordic campaigns
+                    </div>
+                  </motion.div>
+
+                  <motion.div
+                    initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.24, ease: EASE_OUT }}
+                    className="margin-top margin-1-5rem"
+                  >
                     <div className="button-group">
                       <div className="hero__btn _1">
                         <button
@@ -100,7 +118,7 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
                               className="img-100"
                             />
                           </div>
-                          <div>Sign up as a Creator</div>
+                          <div>Apply as a Creator</div>
                         </button>
                       </div>
 
@@ -117,20 +135,25 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
                               className="image-8 img-100"
                             />
                           </div>
-                          <div>SportIN Sweden for Brands</div>
+                          <div>Book a Brand Campaign</div>
                         </button>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 </div>
 
-                {/* Partnered Brands Belt positioned comfortably above .hero__b-bottom */}
+                {/* Partnered Brands Rotating Belt */}
                 <PartnerLogosMarquee />
 
-                <div className="hero__b-bottom">
+                <motion.div
+                  initial={prefersReduced ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.6, delay: 0.42 }}
+                  className="hero__b-bottom"
+                >
                   <div className="hero__links">
                     <a
-                      href="https://www.instagram.com/sportinsweden.se/"
+                      href={SPORTIN_AGENCY.instagramUrl}
                       target="_blank"
                       rel="noreferrer"
                       className="s-link"
@@ -139,12 +162,10 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
                     </a>
                     <div className="h-dot" />
                     <a
-                      href="https://www.linkedin.com/company/metapic/?originalSubdomain=se"
-                      target="_blank"
-                      rel="noreferrer"
+                      href="#collaboration"
                       className="s-link"
                     >
-                      LinkedIn
+                      {SPORTIN_AGENCY.city}
                     </a>
                   </div>
 
@@ -158,20 +179,37 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
                       alt="Scroll down arrow"
                     />
                   </a>
-                </div>
+                </motion.div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Exact Rotating Starburst Graphic */}
-        <div className="hero__bg">
+        {/* Continuous Smooth Rotating Starburst Background (Metapic Kinetic Motion) */}
+        <motion.div
+          className="hero__bg"
+          initial={prefersReduced ? false : { opacity: 0, scale: 0.88 }}
+          animate={
+            prefersReduced
+              ? { opacity: 1, scale: 1 }
+              : {
+                  opacity: 1,
+                  scale: [1, 1.035, 1],
+                  rotate: [0, 360],
+                }
+          }
+          transition={{
+            opacity: { duration: 0.9, ease: EASE_OUT },
+            scale: { duration: 12, repeat: Infinity, ease: 'easeInOut' },
+            rotate: { duration: 40, repeat: Infinity, ease: 'linear' },
+          }}
+        >
           <img
             src={MP_ASSETS.rotateStarburstSvg}
-            alt="rotate-lg"
-            className="logo-rotate"
+            alt="SportIN Sweden starburst background"
+            className="w-full h-full object-contain"
           />
-        </div>
+        </motion.div>
       </header>
 
       {/* SECTION 2: PAGE 2 ("Step into the feed") + INSTAGRAM FEED PHONE + MAX 4 METRICS */}
@@ -186,13 +224,13 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
                 className="text-center max-w-[38rem] mx-auto px-4"
               >
                 <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#35445f] mb-2">
-                  SportIN Sweden Live Feed
+                  SportIN Sweden · Verified Campaign Feed
                 </div>
                 <h2 className="section-title-48 text-black">
                   Step into the feed
                 </h2>
                 <p className="p3-16-regular text-color-subtitle_whitebg mt-2">
-                  Watch partnered brands launch natively inside creator feeds with real-time performance attribution.
+                  See how {SPORTIN_AGENCY.brandName} launches equestrian and lifestyle partners natively inside Nordic rider feeds with measurable conversion.
                 </p>
               </motion.div>
 
@@ -203,7 +241,7 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
         </div>
       </section>
 
-      {/* Sticky Hand Holding Smartphone: peeks on Hero load -> rises and transforms into IG feed on scroll */}
+      {/* Sticky Hand Holding Smartphone: rises from bottom on load -> glides & transforms into IG feed on scroll */}
       <motion.div
         className="main-img"
         style={{
@@ -212,7 +250,12 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
           scale: handScale,
         }}
       >
-        <div className="main-img__wr">
+        <motion.div
+          className="main-img__wr"
+          initial={prefersReduced ? false : { y: 260, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.95, delay: 0.2, ease: EASE_OUT }}
+        >
           <img
             src={MP_ASSETS.handPhone}
             alt="Hand holding a black smartphone showing SportIN Sweden feed"
@@ -235,7 +278,7 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
           <div className="product__bg-video overflow-hidden">
             <PhoneFeedScreen stage={feedStage} />
           </div>
-        </div>
+        </motion.div>
       </motion.div>
     </div>
   );

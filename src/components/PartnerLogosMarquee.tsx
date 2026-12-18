@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
@@ -241,17 +241,27 @@ function PartnerLogoSet({ setKey }: { setKey: string }) {
 }
 
 export function PartnerLogosMarquee() {
+  const prefersReduced = useReducedMotion();
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: 0.15, ease: EASE_OUT }}
+      transition={{ duration: 0.5, delay: 0.25, ease: EASE_OUT }}
       className="w-full relative z-[4] mt-1 md:mt-2 border-t border-white/15 pt-3.5 pb-2.5 overflow-hidden [mask-image:linear-gradient(to_right,transparent_0%,black_6%,black_94%,transparent_100%)]"
     >
-      <div className="sportin-marquee-track select-none">
+      <motion.div
+        className="flex flex-nowrap items-center w-max select-none"
+        animate={prefersReduced ? undefined : { x: ['0%', '-50%'] }}
+        transition={{
+          duration: 22,
+          ease: 'linear',
+          repeat: Infinity,
+        }}
+      >
         <PartnerLogoSet setKey="primary" />
         <PartnerLogoSet setKey="clone" />
-      </div>
+      </motion.div>
     </motion.div>
   );
 }

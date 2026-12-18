@@ -1,37 +1,30 @@
 import { useState } from 'react';
 import {
-  AWARD_BADGES,
   ModalFlowType,
   OFFICE_LOCATIONS_COL1,
   OFFICE_LOCATIONS_COL2,
+  SPORTIN_AGENCY,
 } from '../data/metapicExactData';
 import { MetapicLogo } from './MetapicLogo';
+import { PortalRoute } from './TwoDoorsPortal';
+
+export type AppRoute = PortalRoute | '/404';
 
 interface FooterProps {
   onOpenModal: (flow: ModalFlowType) => void;
+  onNavigate: (route: AppRoute) => void;
 }
 
-const FOOTER_LINKS = [
-  { label: 'For Creators', href: '#collaboration', flow: null },
-  { label: 'For Brands', href: '#about', flow: null },
-  { label: 'Industries', href: '#why', flow: null },
-  { label: 'Locations', href: '#meet', flow: null },
-  { label: 'Career', href: '#footer', flow: 'contact' as ModalFlowType },
-  { label: 'About', href: '#about', flow: null },
-  { label: 'Newsroom', href: '#reviews', flow: null },
-  { label: 'Brand programs', href: '#product', flow: null },
-];
-
-export function Footer({ onOpenModal }: FooterProps) {
-  const [openCity, setOpenCity] = useState<string | null>(null);
+export function Footer({ onOpenModal, onNavigate }: FooterProps) {
+  const [openItem, setOpenItem] = useState<string | null>('Headquarters');
 
   const renderLocationItem = (office: { city: string; address: string }) => {
-    const isOpen = openCity === office.city;
+    const isOpen = openItem === office.city;
     return (
       <div key={office.city} className="w-layout-vflex footer_loc">
         <button
           type="button"
-          onClick={() => setOpenCity(isOpen ? null : office.city)}
+          onClick={() => setOpenItem(isOpen ? null : office.city)}
           className="w-layout-hflex footer_loc-cont bg-transparent border-0 text-left cursor-pointer"
         >
           <div className="l-drd__icon">
@@ -54,6 +47,17 @@ export function Footer({ onOpenModal }: FooterProps) {
     );
   };
 
+  const navItems: { label: string; route?: AppRoute; hash?: string; flow?: ModalFlowType }[] = [
+    { label: 'Home', route: '/' },
+    { label: 'For Creators', route: '/for-creators' },
+    { label: 'For Brands', route: '/for-brands' },
+    { label: 'Creator Community', hash: '#reviews' },
+    { label: 'ROI Calculator', hash: '#calculator' },
+    { label: 'FAQ', hash: '#faq' },
+    { label: 'Book a Meeting', flow: 'book-demo' },
+    { label: '404 Page', route: '/404' },
+  ];
+
   return (
     <footer id="footer" className="footer is-v2 -mt-8 pt-8">
       <div className="padding-global">
@@ -61,16 +65,18 @@ export function Footer({ onOpenModal }: FooterProps) {
           <div className="footer__padding">
             <div className="footer__wr">
               <h2 className="footer__title-2 _2">
-                The platform where creativity meets conversion
+                Where horsemanship meets measurable performance
               </h2>
 
               <div className="footer__b-1">
                 <h2 className="footer__title-2 _1">
-                  The platform where creativity meets conversion
+                  Where horsemanship meets measurable performance
                 </h2>
 
                 <div className="footer__b-location _1">
-                  <div className="footer__b-location-text">We have 8 locations:</div>
+                  <div className="footer__b-location-text">
+                    SportIN Sweden · Skurup Headquarters &amp; Legal Info:
+                  </div>
                   <div className="w-layout-grid f-location">
                     <div className="footer__location-list">
                       {OFFICE_LOCATIONS_COL1.map(renderLocationItem)}
@@ -84,7 +90,7 @@ export function Footer({ onOpenModal }: FooterProps) {
 
               {/* Navigation Links Column */}
               <div className="footer__b-2">
-                {FOOTER_LINKS.map((item) =>
+                {navItems.map((item) =>
                   item.flow ? (
                     <button
                       key={item.label}
@@ -94,54 +100,57 @@ export function Footer({ onOpenModal }: FooterProps) {
                     >
                       {item.label}
                     </button>
+                  ) : item.route ? (
+                    <button
+                      key={item.label}
+                      type="button"
+                      onClick={() => onNavigate(item.route!)}
+                      className="footer__link bg-transparent border-0 text-left cursor-pointer"
+                    >
+                      {item.label}
+                    </button>
                   ) : (
-                    <a key={item.label} href={item.href} className="footer__link">
+                    <a
+                      key={item.label}
+                      href={item.hash}
+                      onClick={() => onNavigate('/')}
+                      className="footer__link"
+                    >
                       {item.label}
                     </a>
                   )
                 )}
               </div>
 
-              {/* Contact CTA + 3 Official Metapic Awards */}
-              <div className="footer__b-3 mp-awards-column">
+              {/* Contact CTA + Agency Details Card */}
+              <div className="footer__b-3">
                 <div className="w-layout-vflex f-form__wr">
                   <div className="f-form__title">
-                    From which support team do you want to be contacted?
+                    Speak directly with Sofia Wugk Tofält &amp; the Skurup team
                   </div>
                   <button
                     type="button"
                     onClick={() => onOpenModal('contact')}
                     className="btn pink-with-icon with-dot w-inline-block border-0 cursor-pointer"
                   >
-                    <div>Contact Us</div>
+                    <div>Contact Studio</div>
                   </button>
                 </div>
 
-                {/* Exact 3 Metapic Awards Strip (.mp-footer-awards) */}
-                <div
-                  id="mp-footer-awards"
-                  aria-label="Industry awards"
-                  className="grid grid-cols-3 items-center gap-4 w-full max-w-[320px] mt-6 overflow-hidden"
-                >
-                  {AWARD_BADGES.map((award) => (
-                    <div
-                      key={award.key}
-                      className="mp-award flex items-center justify-center h-[56px] min-w-0 overflow-hidden rounded"
-                      title={award.name}
-                    >
-                      <img
-                        src={award.src}
-                        alt={award.name}
-                        className={`block object-contain max-w-full ${
-                          award.key === 'eaa'
-                            ? 'w-[88px] h-[44px]'
-                            : award.key === 'pmd'
-                            ? 'w-[96px] h-[38px]'
-                            : 'max-w-[110px] max-h-[56px]'
-                        }`}
-                      />
-                    </div>
-                  ))}
+                <div className="mt-6 text-xs text-white/75 space-y-1.5 leading-relaxed">
+                  <div className="font-semibold text-white">
+                    {SPORTIN_AGENCY.legalEntity} · {SPORTIN_AGENCY.brandName}
+                  </div>
+                  <div>{SPORTIN_AGENCY.address}</div>
+                  <div>
+                    <a href={`mailto:${SPORTIN_AGENCY.email}`} className="text-[#ffc5ec] no-underline hover:underline">
+                      {SPORTIN_AGENCY.email}
+                    </a>
+                    {' · '}
+                    <a href={`tel:${SPORTIN_AGENCY.phoneHref}`} className="text-white/90 no-underline hover:underline">
+                      {SPORTIN_AGENCY.phoneDisplay}
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -150,41 +159,49 @@ export function Footer({ onOpenModal }: FooterProps) {
 
             <div className="footer__cont">
               <div className="footer__cont-wr">
-                <a href="#hero" aria-current="page" className="footer__logo w-inline-block w--current flex items-center">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/')}
+                  aria-label="SportIN Sweden Home"
+                  className="footer__logo w-inline-block flex items-center bg-transparent border-0 cursor-pointer p-0"
+                >
                   <MetapicLogo variant="light" className="h-[24px] w-auto object-contain" />
-                </a>
+                </button>
                 <div className="footer__b-links-2">
-                  <a href="#faq" className="f-link__policy">Privacy Policy</a>
+                  <a href="#faq" onClick={() => onNavigate('/')} className="f-link__policy">
+                    ICC Disclosure Compliance
+                  </a>
                   <div className="footer-dot" />
-                  <a href="#faq" className="f-link__policy">Terms &amp; Conditions</a>
+                  <a href="#faq" onClick={() => onNavigate('/')} className="f-link__policy">
+                    Equine Set Safety
+                  </a>
                   <div className="footer-dot" />
-                  <a href="#faq" className="f-link__policy">Advertiser Terms</a>
-                  <div className="footer-dot" />
-                  <a href="#faq" className="f-link__policy">Self-Service Terms</a>
-                  <div className="footer-dot" />
-                  <a href="#faq" className="f-link__policy">Imprint</a>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/404')}
+                    className="f-link__policy bg-transparent border-0 cursor-pointer p-0"
+                  >
+                    404 Error Preview
+                  </button>
                 </div>
               </div>
 
-              <div className="f-link__policy">© 2026 SportIN Sweden</div>
+              <div className="f-link__policy">
+                © 2026 {SPORTIN_AGENCY.brandName} ({SPORTIN_AGENCY.legalEntity})
+              </div>
 
               <div className="footer__b-links-2">
                 <a
-                  href="https://www.instagram.com/metapicuk/?hl=en"
+                  href={SPORTIN_AGENCY.instagramUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="f-link__policy"
                 >
-                  Instagram
+                  {SPORTIN_AGENCY.instagramHandle}
                 </a>
                 <div className="footer-dot" />
-                <a
-                  href="https://www.linkedin.com/company/metapic/?originalSubdomain=se"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="f-link__policy"
-                >
-                  LinkedIn
+                <a href={`mailto:${SPORTIN_AGENCY.email}`} className="f-link__policy">
+                  Email Studio
                 </a>
               </div>
             </div>

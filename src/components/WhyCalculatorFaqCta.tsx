@@ -66,10 +66,15 @@ function WhyTabIcon({ idx }: { idx: number }) {
 
 export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
   const [activeWhyIdx, setActiveWhyIdx] = useState(0);
-  const [currency, setCurrency] = useState<CurrencyCode>('EUR');
-  const [avgClicks, setAvgClicks] = useState<number>(CURRENCY_CONFIG.EUR.defaultClicks);
-  const [clickPrice, setClickPrice] = useState<number>(CURRENCY_CONFIG.EUR.defaultPrice);
-  const [postsPerWeek, setPostsPerWeek] = useState<number>(CURRENCY_CONFIG.EUR.defaultPosts);
+  const [calcMode, setCalcMode] = useState<'creators' | 'brands'>('creators');
+  const [currency, setCurrency] = useState<CurrencyCode>('SEK');
+  const [followers, setFollowers] = useState<number>(CURRENCY_CONFIG.SEK.defaultClicks);
+  const [engagementRate, setEngagementRate] = useState<number>(CURRENCY_CONFIG.SEK.defaultPrice);
+  const [campaignsPerMonth, setCampaignsPerMonth] = useState<number>(CURRENCY_CONFIG.SEK.defaultPosts);
+  // For Brands mode (based on sportin-sweden.ai.studio Samarbetskalkylator)
+  const [brandCreatorsCount, setBrandCreatorsCount] = useState<number>(8);
+  const [publishRatePct, setPublishRatePct] = useState<number>(92);
+  const [costPerCreatorSek, setCostPerCreatorSek] = useState<number>(4500);
   const [faqTab, setFaqTab] = useState<FaqCategory>('general');
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const lottieContainerRef = useRef<HTMLDivElement | null>(null);
@@ -92,30 +97,49 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
 
   const handleCurrencyChange = (next: CurrencyCode) => {
     setCurrency(next);
-    const cfg = CURRENCY_CONFIG[next];
-    setAvgClicks(cfg.defaultClicks);
-    setClickPrice(cfg.defaultPrice);
-    setPostsPerWeek(cfg.defaultPosts);
   };
 
-  // Exact Metapic calculator formula: average * price * posts * 4
-  const formattedTotal = useMemo(() => {
-    const total = Math.round(avgClicks * clickPrice * postsPerWeek * 4);
-    return total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
-  }, [avgClicks, clickPrice, postsPerWeek]);
+  // Creators: SportIN representation monthly partnership potential (SEK base converted smoothly)
+  const formattedCreatorMonthly = useMemo(() => {
+    const baseSekPerCampaign = 2400 + (followers / 1000) * 145 * (engagementRate / 4.8);
+    const totalSek = baseSekPerCampaign * campaignsPerMonth;
+    const converted = Math.round(totalSek * currCfg.rateFromSek);
+    return converted.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+  }, [followers, engagementRate, campaignsPerMonth, currCfg.rateFromSek]);
+
+  // Brands: Total Investment + Expected Published Assets + Cost Per Published Video
+  const brandStats = useMemo(() => {
+    const totalSek = brandCreatorsCount * costPerCreatorSek;
+    const expectedPosts = Math.max(1, Math.round((brandCreatorsCount * publishRatePct) / 100));
+    const costPerVideoSek = totalSek / expectedPosts;
+    const fmt = (sekVal: number) =>
+      Math.round(sekVal * currCfg.rateFromSek)
+        .toString()
+        .replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+    return {
+      totalFormatted: fmt(totalSek),
+      expectedPosts,
+      costPerVideoFormatted: fmt(costPerVideoSek),
+      estimatedReachK: Math.round(brandCreatorsCount * 28.5),
+    };
+  }, [brandCreatorsCount, publishRatePct, costPerCreatorSek, currCfg.rateFromSek]);
 
   const pct = (val: number, min: number, max: number) =>
     Math.max(0, Math.min(100, ((val - min) / Math.max(0.0001, max - min)) * 100));
 
-  const clicksPct = pct(avgClicks, currCfg.minClicks, currCfg.maxClicks);
-  const pricePct = pct(clickPrice, currCfg.minPrice, currCfg.maxPrice);
-  const postsPct = pct(postsPerWeek, currCfg.minPosts, currCfg.maxPosts);
+  const followersPct = pct(followers, currCfg.minClicks, currCfg.maxClicks);
+  const erPct = pct(engagementRate, currCfg.minPrice, currCfg.maxPrice);
+  const postsPct = pct(campaignsPerMonth, currCfg.minPosts, currCfg.maxPosts);
+
+  const brandCreatorsPct = pct(brandCreatorsCount, 2, 45);
+  const brandRatePct = pct(publishRatePct, 60, 100);
+  const brandCostPct = pct(costPerCreatorSek, 1500, 15000);
 
   const faqItems = FAQ_DATA[faqTab];
 
   return (
     <>
-      {/* SECTION 9: WHY CREATORS CHOOSE METAPIC (#why) */}
+      {/* SECTION 9: WHY RIDERS & BRANDS CHOOSE SPORTIN SWEDEN (#why) */}
       <section id="why" className="why">
         <div className="padding-global">
           <div className="w-layout-blockcontainer container-large w-container">
@@ -128,7 +152,7 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                   transition={{ duration: 0.6 }}
                   className="section-title-48"
                 >
-                  Why Creators Choose SportIN Sweden
+                  Why Riders &amp; Brands Choose SportIN Sweden
                 </motion.h2>
 
                 <div className="why__tabs">
@@ -192,7 +216,7 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
         </div>
       </section>
 
-      {/* SECTION 10: EARNINGS CALCULATOR (#calculator) */}
+      {/* SECTION 10: DUAL EARNINGS & CAMPAIGN CALCULATOR (#calculator) */}
       <section id="calculator" className="calculator">
         <div className="padding-global">
           <div className="w-layout-blockcontainer container-large w-container">
@@ -206,10 +230,10 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                     transition={{ duration: 0.6 }}
                     className="section-title-48"
                   >
-                    Earnings Calculator
+                    Partnership &amp; ROI Calculator
                   </motion.h2>
                   <div className="p3-16-regular text-color-subtitle_whitebg split-3">
-                    Estimate your potential earnings as a creator on SportIN Sweden
+                    Switch between For Creators and For Brands to estimate real SportIN Sweden partnerships
                   </div>
                 </div>
 
@@ -219,7 +243,9 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                     <div className="calculator__left">
                       <div className="calculator__left-info">
                         <h3 className="calculator__left-title">
-                          Earn as a creator on SportIN Sweden
+                          {calcMode === 'creators'
+                            ? 'Estimate monthly income on SportIN Sweden'
+                            : 'Calculate creator campaign cost & reach'}
                         </h3>
                       </div>
                       <div className="calculation__logo flex items-center">
@@ -228,20 +254,48 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                       <div className="calculation__b _2">
                         <img
                           src={MP_ASSETS.calcFloat2}
-                          alt="Three friends smiling outdoors"
+                          alt="SportIN Sweden equestrian roster"
                         />
                       </div>
                       <div className="calculation__b _1">
                         <img
                           src={MP_ASSETS.calcFloat1}
-                          alt="Creator holding pink skateboard outdoors"
+                          alt="SportIN Sweden content creator"
                         />
                       </div>
                     </div>
 
-                    {/* Right Interactive Controls */}
+                    {/* Right Interactive Controls with For Creators / For Brands Mode Switch */}
                     <div className="calculator__right">
                       <div className="tabs-7 w-tabs">
+                        {/* Mode Switcher: For Creators vs For Brands */}
+                        <div className="flex items-center justify-center mb-4">
+                          <div className="inline-flex items-center p-1 rounded-full bg-[#e9ecf8] border border-[#d6dcf0]">
+                            <button
+                              type="button"
+                              onClick={() => setCalcMode('creators')}
+                              className={`px-5 py-2 rounded-full text-xs md:text-sm font-semibold border-0 cursor-pointer transition-all whitespace-nowrap ${
+                                calcMode === 'creators'
+                                  ? 'bg-[#1c1c1c] text-white shadow-sm'
+                                  : 'bg-transparent text-[#35445f] hover:text-black'
+                              }`}
+                            >
+                              For Creators
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setCalcMode('brands')}
+                              className={`px-5 py-2 rounded-full text-xs md:text-sm font-semibold border-0 cursor-pointer transition-all whitespace-nowrap ${
+                                calcMode === 'brands'
+                                  ? 'bg-[#35445f] text-white shadow-sm'
+                                  : 'bg-transparent text-[#35445f] hover:text-black'
+                              }`}
+                            >
+                              For Brands
+                            </button>
+                          </div>
+                        </div>
+
                         {/* 5 Flag Currency Tabs */}
                         <div className="currency w-tab-menu">
                           {CURRENCIES.map((code) => {
@@ -267,164 +321,313 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                           })}
                         </div>
 
-                        {/* Monthly Result + 3 Sliders */}
-                        <div className="w-tab-content">
-                          <div className="c-form__wr w-tab-pane w--tab-active" style={{ display: 'block' }}>
-                            <div className="c-form__currency">
-                              <div className="c-form__b-title">
-                                <h3 className="c-form__title">
-                                  Estimated earnings per month
-                                </h3>
-                                <div className="w-layout-hflex flex-center tabular-nums">
-                                  {currCfg.symbolPosition === 'prefix' && (
-                                    <div className="c-form__value">{currCfg.symbol}</div>
-                                  )}
-                                  <div className="c-form__value">{formattedTotal}</div>
-                                  {currCfg.symbolPosition === 'suffix' && (
-                                    <div className="c-form__value">{currCfg.symbol}</div>
-                                  )}
-                                </div>
-                              </div>
-                            </div>
-
-                            <div className="c-form__ranges">
-                              {/* Slider 1: Average link clicks per post */}
-                              <div className="range">
-                                <div className="range__wr">
-                                  <div className="range__info is-square">
-                                    <div className="range__value tabular-nums">
-                                      {avgClicks.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0')}
-                                    </div>
-                                    <div className="rebuild-title">
-                                      Average link clicks per post
-                                    </div>
+                        {calcMode === 'creators' ? (
+                          /* CREATORS CALCULATOR */
+                          <div className="w-tab-content">
+                            <div className="c-form__wr w-tab-pane w--tab-active" style={{ display: 'block' }}>
+                              <div className="c-form__currency">
+                                <div className="c-form__b-title">
+                                  <h3 className="c-form__title">
+                                    Estimated monthly earnings
+                                  </h3>
+                                  <div className="w-layout-hflex flex-center tabular-nums">
+                                    {currCfg.symbolPosition === 'prefix' && (
+                                      <div className="c-form__value">{currCfg.symbol}</div>
+                                    )}
+                                    <div className="c-form__value">{formattedCreatorMonthly}</div>
+                                    {currCfg.symbolPosition === 'suffix' && (
+                                      <div className="c-form__value">{currCfg.symbol}</div>
+                                    )}
                                   </div>
-                                  <div className="range__track relative">
-                                    <div
-                                      className="range__fill"
-                                      style={{ width: `${clicksPct}%` }}
-                                    />
-                                    <div
-                                      className="range__handle"
-                                      style={{
-                                        left: `${clicksPct}%`,
-                                        transform: 'translate(-50%, -50%)',
-                                        top: '50%',
-                                      }}
-                                    >
-                                      <img
-                                        src={MP_ASSETS.calcHandle}
-                                        alt=""
-                                      />
-                                    </div>
-                                    <input
-                                      type="range"
-                                      aria-label="Average link clicks per post"
-                                      className="mp-slider-input"
-                                      min={currCfg.minClicks}
-                                      max={currCfg.maxClicks}
-                                      step={currCfg.stepClicks}
-                                      value={avgClicks}
-                                      onChange={(e) => setAvgClicks(Number(e.target.value))}
-                                    />
-                                  </div>
-                                </div>
-                                <div className="range__count">
-                                  <div className="range__value-text">0</div>
-                                  <div className="range__value-text">5 000</div>
                                 </div>
                               </div>
 
-                              {/* Slider 2: Click price */}
-                              <div className="range">
-                                <div className="range__wr">
-                                  <div className="range__info is-square">
-                                    <div className="range__value tabular-nums">
-                                      {clickPrice.toFixed(currency === 'SEK' ? 1 : 2)}
+                              <div className="c-form__ranges">
+                                {/* Slider 1: Followers */}
+                                <div className="range">
+                                  <div className="range__wr">
+                                    <div className="range__info is-square">
+                                      <div className="range__value tabular-nums">
+                                        {followers.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0')}
+                                      </div>
+                                      <div className="rebuild-title">
+                                        Creator audience size
+                                      </div>
                                     </div>
-                                    <div className="rebuild-title">Click price</div>
-                                  </div>
-                                  <div className="range__track relative">
-                                    <div
-                                      className="range__fill"
-                                      style={{ width: `${pricePct}%` }}
-                                    />
-                                    <div
-                                      className="range__handle"
-                                      style={{
-                                        left: `${pricePct}%`,
-                                        transform: 'translate(-50%, -50%)',
-                                        top: '50%',
-                                      }}
-                                    >
-                                      <img
-                                        src={MP_ASSETS.calcHandle}
-                                        alt=""
+                                    <div className="range__track relative">
+                                      <div
+                                        className="range__fill"
+                                        style={{ width: `${followersPct}%` }}
+                                      />
+                                      <div
+                                        className="range__handle"
+                                        style={{
+                                          left: `${followersPct}%`,
+                                          transform: 'translate(-50%, -50%)',
+                                          top: '50%',
+                                        }}
+                                      >
+                                        <img src={MP_ASSETS.calcHandle} alt="" />
+                                      </div>
+                                      <input
+                                        type="range"
+                                        aria-label="Creator audience size"
+                                        className="mp-slider-input"
+                                        min={currCfg.minClicks}
+                                        max={currCfg.maxClicks}
+                                        step={currCfg.stepClicks}
+                                        value={followers}
+                                        onChange={(e) => setFollowers(Number(e.target.value))}
                                       />
                                     </div>
-                                    <input
-                                      type="range"
-                                      aria-label="Click price"
-                                      className="mp-slider-input"
-                                      min={currCfg.minPrice}
-                                      max={currCfg.maxPrice}
-                                      step={currCfg.stepPrice}
-                                      value={clickPrice}
-                                      onChange={(e) => setClickPrice(Number(e.target.value))}
-                                    />
+                                  </div>
+                                  <div className="range__count">
+                                    <div className="range__value-text">1K</div>
+                                    <div className="range__value-text">150K</div>
                                   </div>
                                 </div>
-                                <div className="range__count">
-                                  <div className="range__value-text">0</div>
-                                  <div className="range__value-text">{currCfg.maxPrice}</div>
-                                </div>
-                              </div>
 
-                              {/* Slider 3: Post per week */}
-                              <div className="range">
-                                <div className="range__wr">
-                                  <div className="range__info is-square">
-                                    <div className="range__value tabular-nums">{postsPerWeek}</div>
-                                    <div className="rebuild-title">Post per week</div>
-                                  </div>
-                                  <div className="range__track relative">
-                                    <div
-                                      className="range__fill"
-                                      style={{ width: `${postsPct}%` }}
-                                    />
-                                    <div
-                                      className="range__handle"
-                                      style={{
-                                        left: `${postsPct}%`,
-                                        transform: 'translate(-50%, -50%)',
-                                        top: '50%',
-                                      }}
-                                    >
-                                      <img
-                                        src={MP_ASSETS.calcHandle}
-                                        alt=""
+                                {/* Slider 2: Avg Engagement Rate */}
+                                <div className="range">
+                                  <div className="range__wr">
+                                    <div className="range__info is-square">
+                                      <div className="range__value tabular-nums">
+                                        {engagementRate.toFixed(1)}%
+                                      </div>
+                                      <div className="rebuild-title">Avg engagement rate</div>
+                                    </div>
+                                    <div className="range__track relative">
+                                      <div
+                                        className="range__fill"
+                                        style={{ width: `${erPct}%` }}
+                                      />
+                                      <div
+                                        className="range__handle"
+                                        style={{
+                                          left: `${erPct}%`,
+                                          transform: 'translate(-50%, -50%)',
+                                          top: '50%',
+                                        }}
+                                      >
+                                        <img src={MP_ASSETS.calcHandle} alt="" />
+                                      </div>
+                                      <input
+                                        type="range"
+                                        aria-label="Average engagement rate"
+                                        className="mp-slider-input"
+                                        min={currCfg.minPrice}
+                                        max={currCfg.maxPrice}
+                                        step={currCfg.stepPrice}
+                                        value={engagementRate}
+                                        onChange={(e) => setEngagementRate(Number(e.target.value))}
                                       />
                                     </div>
-                                    <input
-                                      type="range"
-                                      aria-label="Post per week"
-                                      className="mp-slider-input"
-                                      min={currCfg.minPosts}
-                                      max={currCfg.maxPosts}
-                                      step={currCfg.stepPosts}
-                                      value={postsPerWeek}
-                                      onChange={(e) => setPostsPerWeek(Number(e.target.value))}
-                                    />
+                                  </div>
+                                  <div className="range__count">
+                                    <div className="range__value-text">2.0%</div>
+                                    <div className="range__value-text">9.0%</div>
                                   </div>
                                 </div>
-                                <div className="range__count">
-                                  <div className="range__value-text">0</div>
-                                  <div className="range__value-text">100</div>
+
+                                {/* Slider 3: Campaigns per month */}
+                                <div className="range">
+                                  <div className="range__wr">
+                                    <div className="range__info is-square">
+                                      <div className="range__value tabular-nums">{campaignsPerMonth}</div>
+                                      <div className="rebuild-title">Campaigns / month</div>
+                                    </div>
+                                    <div className="range__track relative">
+                                      <div
+                                        className="range__fill"
+                                        style={{ width: `${postsPct}%` }}
+                                      />
+                                      <div
+                                        className="range__handle"
+                                        style={{
+                                          left: `${postsPct}%`,
+                                          transform: 'translate(-50%, -50%)',
+                                          top: '50%',
+                                        }}
+                                      >
+                                        <img src={MP_ASSETS.calcHandle} alt="" />
+                                      </div>
+                                      <input
+                                        type="range"
+                                        aria-label="Campaigns per month"
+                                        className="mp-slider-input"
+                                        min={currCfg.minPosts}
+                                        max={currCfg.maxPosts}
+                                        step={currCfg.stepPosts}
+                                        value={campaignsPerMonth}
+                                        onChange={(e) => setCampaignsPerMonth(Number(e.target.value))}
+                                      />
+                                    </div>
+                                  </div>
+                                  <div className="range__count">
+                                    <div className="range__value-text">1</div>
+                                    <div className="range__value-text">16</div>
+                                  </div>
                                 </div>
                               </div>
                             </div>
                           </div>
-                        </div>
+                        ) : (
+                          /* BRANDS CALCULATOR (Matching SportIN Sweden Samarbetskalkylator) */
+                          <div className="w-tab-content">
+                            <div className="c-form__wr w-tab-pane w--tab-active" style={{ display: 'block' }}>
+                              <div className="c-form__currency">
+                                <div className="c-form__b-title">
+                                  <h3 className="c-form__title">
+                                    Total investment ({brandStats.expectedPosts} Reels · ~{brandStats.estimatedReachK}K reach)
+                                  </h3>
+                                  <div className="w-layout-hflex flex-center tabular-nums">
+                                    {currCfg.symbolPosition === 'prefix' && (
+                                      <div className="c-form__value">{currCfg.symbol}</div>
+                                    )}
+                                    <div className="c-form__value">{brandStats.totalFormatted}</div>
+                                    {currCfg.symbolPosition === 'suffix' && (
+                                      <div className="c-form__value">{currCfg.symbol}</div>
+                                    )}
+                                  </div>
+                                  <div className="mt-1 text-xs font-medium text-[#35445f]">
+                                    Cost per published asset:{' '}
+                                    <strong className="text-black tabular-nums">
+                                      {currCfg.symbolPosition === 'prefix' ? currCfg.symbol : ''}
+                                      {brandStats.costPerVideoFormatted}
+                                      {currCfg.symbolPosition === 'suffix' ? currCfg.symbol : ''}
+                                    </strong>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="c-form__ranges">
+                                {/* Brand Slider 1: Number of Creators */}
+                                <div className="range">
+                                  <div className="range__wr">
+                                    <div className="range__info is-square">
+                                      <div className="range__value tabular-nums">{brandCreatorsCount}</div>
+                                      <div className="rebuild-title">Number of creators</div>
+                                    </div>
+                                    <div className="range__track relative">
+                                      <div
+                                        className="range__fill"
+                                        style={{ width: `${brandCreatorsPct}%` }}
+                                      />
+                                      <div
+                                        className="range__handle"
+                                        style={{
+                                          left: `${brandCreatorsPct}%`,
+                                          transform: 'translate(-50%, -50%)',
+                                          top: '50%',
+                                        }}
+                                      >
+                                        <img src={MP_ASSETS.calcHandle} alt="" />
+                                      </div>
+                                      <input
+                                        type="range"
+                                        aria-label="Number of creators"
+                                        className="mp-slider-input"
+                                        min={2}
+                                        max={45}
+                                        step={1}
+                                        value={brandCreatorsCount}
+                                        onChange={(e) => setBrandCreatorsCount(Number(e.target.value))}
+                                      />
+                                    </div>
+                                  </div>
+                                  <div className="range__count">
+                                    <div className="range__value-text">2</div>
+                                    <div className="range__value-text">45</div>
+                                  </div>
+                                </div>
+
+                                {/* Brand Slider 2: Publish Rate */}
+                                <div className="range">
+                                  <div className="range__wr">
+                                    <div className="range__info is-square">
+                                      <div className="range__value tabular-nums">{publishRatePct}%</div>
+                                      <div className="rebuild-title">Expected publish rate</div>
+                                    </div>
+                                    <div className="range__track relative">
+                                      <div
+                                        className="range__fill"
+                                        style={{ width: `${brandRatePct}%` }}
+                                      />
+                                      <div
+                                        className="range__handle"
+                                        style={{
+                                          left: `${brandRatePct}%`,
+                                          transform: 'translate(-50%, -50%)',
+                                          top: '50%',
+                                        }}
+                                      >
+                                        <img src={MP_ASSETS.calcHandle} alt="" />
+                                      </div>
+                                      <input
+                                        type="range"
+                                        aria-label="Expected publish rate"
+                                        className="mp-slider-input"
+                                        min={60}
+                                        max={100}
+                                        step={2}
+                                        value={publishRatePct}
+                                        onChange={(e) => setPublishRatePct(Number(e.target.value))}
+                                      />
+                                    </div>
+                                  </div>
+                                  <div className="range__count">
+                                    <div className="range__value-text">60%</div>
+                                    <div className="range__value-text">100%</div>
+                                  </div>
+                                </div>
+
+                                {/* Brand Slider 3: Budget per creator */}
+                                <div className="range">
+                                  <div className="range__wr">
+                                    <div className="range__info is-square">
+                                      <div className="range__value tabular-nums">
+                                        {Math.round(costPerCreatorSek * currCfg.rateFromSek)
+                                          .toString()
+                                          .replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0')}
+                                      </div>
+                                      <div className="rebuild-title">Budget / creator ({currency})</div>
+                                    </div>
+                                    <div className="range__track relative">
+                                      <div
+                                        className="range__fill"
+                                        style={{ width: `${brandCostPct}%` }}
+                                      />
+                                      <div
+                                        className="range__handle"
+                                        style={{
+                                          left: `${brandCostPct}%`,
+                                          transform: 'translate(-50%, -50%)',
+                                          top: '50%',
+                                        }}
+                                      >
+                                        <img src={MP_ASSETS.calcHandle} alt="" />
+                                      </div>
+                                      <input
+                                        type="range"
+                                        aria-label="Budget per creator"
+                                        className="mp-slider-input"
+                                        min={1500}
+                                        max={15000}
+                                        step={500}
+                                        value={costPerCreatorSek}
+                                        onChange={(e) => setCostPerCreatorSek(Number(e.target.value))}
+                                      />
+                                    </div>
+                                  </div>
+                                  <div className="range__count">
+                                    <div className="range__value-text">Min</div>
+                                    <div className="range__value-text">Max</div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -553,11 +756,11 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
               <div className="cta__wr">
                 <div className="section-b-title">
                   <h2 className="section-title-48 text-color-black">
-                    Are you ready to start collaborating with your favorite brands?
+                    Ready to scale authentic equestrian &amp; sport collaborations?
                   </h2>
                   <div className="mw-418">
                     <div className="p3-16-regular text-color-black">
-                      Join SportIN Sweden today and start connecting with the right brands and creators to drive real results
+                      Connect with SportIN Sweden in Skurup — proactive creator management, all-weather UGC, and 2–3 day talent shortlists across Sweden &amp; the Nordics.
                     </div>
                   </div>
                 </div>
@@ -571,7 +774,7 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                     <div className="btn__icon">
                       <img src={MP_ASSETS.ctaCameraIcon} alt="" className="img-100" />
                     </div>
-                    <div>Sign up as a Creator</div>
+                    <div>Apply as a Creator</div>
                   </button>
                 </div>
 
@@ -584,14 +787,14 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                     <div className="btn__icon">
                       <img src={MP_ASSETS.creatorBtnIcon} alt="" className="img-100" />
                     </div>
-                    <div>Sign up as a Brand</div>
+                    <div>Launch Brand Brief</div>
                   </button>
                   <button
                     type="button"
                     onClick={() => onOpenModal('book-demo')}
                     className="btn is-white w-inline-block border-0 cursor-pointer"
                   >
-                    <div>Book a Demo</div>
+                    <div>Book a Meeting</div>
                   </button>
                 </div>
               </div>
