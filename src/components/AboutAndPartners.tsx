@@ -75,33 +75,35 @@ export function AboutAndPartners({ onNavigate }: AboutAndPartnersProps) {
                         e.preventDefault();
                         onNavigate('/for-brands');
                       }}
-                      className="about__b-link w-inline-block"
+                      className="about__b-link w-inline-block !w-full !h-full"
                     >
-                      <div className="about__item-wr">
+                      <div className="about__item-wr !w-full !h-full relative overflow-hidden">
                         <img
                           src={MP_ASSETS.aboutBrandsImg}
                           alt="For Brands equestrian campaign production on SportIN Sweden"
-                          className="img-about"
+                          className="img-about !w-full !h-full !object-cover object-top"
                         />
-                        <div className="about__item-bg">
+                        <div className="about__item-bg opacity-55">
                           <img
                             src={MP_ASSETS.aboutBrandsBg}
                             alt=""
                             className="img-100--cover is-about"
                           />
                         </div>
-                        <div className="about__item-cont">
+                        <div className="about__item-cont bg-gradient-to-t from-black/85 via-black/35 to-black/20">
                           <div className="about__item-info">
                             <div className="about__item-label">
                               <div className="about__text">{t.aboutHome.forBrandsTag}</div>
                             </div>
-                            <div className="about__item-group">
-                              <div className="about__item-b">
-                                <h3 className="about__item-title">
+                            <div className="about__item-group !items-start !gap-5 md:!gap-8 w-full min-h-[7.25rem]">
+                              <div className="about__item-b !justify-start">
+                                <h3 className="about__item-title !m-0">
                                   {t.aboutHome.forBrandsTitle}
                                 </h3>
                               </div>
-                              <p className="p3-16-regular">{t.aboutHome.forBrandsDesc}</p>
+                              <p className="p3-16-regular !m-0 text-white/90">
+                                {t.aboutHome.forBrandsDesc}
+                              </p>
                             </div>
                           </div>
                         </div>
@@ -126,33 +128,35 @@ export function AboutAndPartners({ onNavigate }: AboutAndPartnersProps) {
                         e.preventDefault();
                         onNavigate('/for-creators');
                       }}
-                      className="about__b-link w-inline-block"
+                      className="about__b-link w-inline-block !w-full !h-full"
                     >
-                      <div className="about__item-wr">
+                      <div className="about__item-wr !w-full !h-full relative overflow-hidden">
                         <img
                           src={MP_ASSETS.aboutCreatorsImg}
                           alt="For Creators on SportIN Sweden roster"
-                          className="img-about"
+                          className="img-about !w-full !h-full !object-cover object-top"
                         />
-                        <div className="about__item-bg">
+                        <div className="about__item-bg opacity-55">
                           <img
                             src={MP_ASSETS.aboutCreatorsBg}
                             alt=""
                             className="img-100--cover is-about"
                           />
                         </div>
-                        <div className="about__item-cont">
+                        <div className="about__item-cont bg-gradient-to-t from-black/85 via-black/35 to-black/20">
                           <div className="about__item-info">
                             <div className="about__item-label">
                               <div className="about__text">{t.aboutHome.forCreatorsTag}</div>
                             </div>
-                            <div className="about__item-group">
-                              <div className="about__item-b">
-                                <h3 className="about__item-title">
+                            <div className="about__item-group !items-start !gap-5 md:!gap-8 w-full min-h-[7.25rem]">
+                              <div className="about__item-b !justify-start">
+                                <h3 className="about__item-title !m-0">
                                   {t.aboutHome.forCreatorsTitle}
                                 </h3>
                               </div>
-                              <p className="p3-16-regular">{t.aboutHome.forCreatorsDesc}</p>
+                              <p className="p3-16-regular !m-0 text-white/90">
+                                {t.aboutHome.forCreatorsDesc}
+                              </p>
                             </div>
                           </div>
                         </div>

@@ -150,20 +150,28 @@ export function PhoneFeedScreen({ stage }: { stage: FeedStage }) {
 
   return (
     <div
-      className="relative w-full h-full overflow-hidden select-none flex flex-col"
+      className="relative w-full h-full overflow-hidden select-none flex flex-col rounded-[2.2rem]"
       style={{
         backgroundColor: showSplash ? '#f4b5d8' : '#ffffff',
         transition: 'background-color 0.4s ease',
       }}
     >
-      {/* iOS Top Status Bar + Dynamic Island */}
+      {/* Subtle diagonal glass reflection across the real smartphone screen */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-tr from-transparent via-white/10 to-white/25 opacity-60"
+      />
+
+      {/* iOS Top Status Bar + Dynamic Island with subtle camera lens ring */}
       <div
         className={`relative z-20 flex items-center justify-between px-4 pt-2.5 pb-1.5 text-[9px] font-semibold ${
           showSplash ? 'text-[#1c1318]' : 'text-[#111827]'
         }`}
       >
         <span>9:41</span>
-        <div className="w-[46px] h-[13px] bg-black rounded-full mx-auto" />
+        <div className="w-[48px] h-[14px] bg-black rounded-full mx-auto flex items-center justify-end pr-1.5 shadow-inner border border-white/10">
+          <span className="w-[5px] h-[5px] rounded-full bg-[#1a2234] ring-1 ring-[#3b82f6]/40" />
+        </div>
         <div className="flex items-center gap-1">
           <span>5G</span>
           <div className="flex items-end gap-[1px] h-[7px]">

@@ -268,9 +268,9 @@ export function AboutUsPage({ onOpenModal, onNavigate }: AboutUsPageProps) {
                   <div className="mt-5 flex items-center gap-4">
                     <div className="w-16 h-16 rounded-2xl overflow-hidden border border-white/30 bg-white/10 shrink-0">
                       <img
-                        src={MP_ASSETS.aboutCreatorsImg}
+                        src="/sportin/founder-sofia.jpg"
                         alt={SPORTIN_AGENCY.founder}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover object-top"
                       />
                     </div>
                     <div>
