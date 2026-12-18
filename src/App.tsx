@@ -74,7 +74,7 @@ export default function App() {
             {route === '/' && (
               <>
                 <MetapicHero onOpenModal={setModalFlow} />
-                <AboutAndPartners onNavigate={navigateTo} />
+                <AboutAndPartners onNavigate={navigateTo} onOpenModal={setModalFlow} />
                 <CommunityMeetChat onOpenModal={setModalFlow} />
                 <WhyCalculatorFaqCta onOpenModal={setModalFlow} />
               </>

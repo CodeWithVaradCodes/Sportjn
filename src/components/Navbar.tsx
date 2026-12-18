@@ -21,23 +21,17 @@ export function Navbar({ currentRoute, onOpenModal, onNavigate }: NavbarProps) {
       return false;
     }
   });
-  const [navHidden, setNavHidden] = useState(false);
-  const lastScrollY = useRef(0);
+  const [isScrolled, setIsScrolled] = useState(false);
   const langDropdownRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
-      const y = window.scrollY;
-      if (y > 140 && y > lastScrollY.current + 6 && !mobileMenuOpen) {
-        setNavHidden(true);
-      } else if (y < lastScrollY.current - 4 || y <= 80) {
-        setNavHidden(false);
-      }
-      lastScrollY.current = y;
+      setIsScrolled(window.scrollY > 24);
     };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [mobileMenuOpen]);
+  }, []);
 
   useEffect(() => {
     if (!langOpen) return;
@@ -66,6 +60,8 @@ export function Navbar({ currentRoute, onOpenModal, onNavigate }: NavbarProps) {
     setMobileMenuOpen(false);
     onNavigate(route, sectionId);
   };
+
+  const solidDarkNav = isScrolled || currentRoute !== '/';
 
   return (
     <>
@@ -96,15 +92,14 @@ export function Navbar({ currentRoute, onOpenModal, onNavigate }: NavbarProps) {
         </div>
       )}
 
-      {/* Main Navigation */}
+      {/* Main Navigation — Always sticky and turns solid dark on scroll */}
       <div
-        className="navigation"
+        className={`navigation ${!appBannerDismissed ? 'top-[44px] md:top-0' : 'top-0'}`}
         style={{
-          transform: navHidden ? 'translateY(-110%)' : 'translateY(0)',
-          transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.5s',
-          top: !appBannerDismissed ? undefined : '0px',
-          backgroundColor: currentRoute !== '/' ? 'rgba(11, 13, 20, 0.86)' : undefined,
-          backdropFilter: currentRoute !== '/' ? 'blur(14px)' : undefined,
+          transition: 'background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease',
+          backgroundColor: solidDarkNav ? '#0e1118' : 'transparent',
+          borderBottom: solidDarkNav ? '1px solid rgba(255,255,255,0.1)' : '1px solid transparent',
+          boxShadow: solidDarkNav ? '0 10px 30px rgba(0, 0, 0, 0.28)' : 'none',
         }}
       >
         <div role="banner" data-collapse="medium" className="nav w-nav">

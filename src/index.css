@@ -52,29 +52,102 @@ body {
 
 @media (max-width: 991px) {
   .hero__padding {
-    min-height: 92vh;
+    min-height: 90svh;
     height: auto !important;
-    padding-bottom: 13rem;
+    padding-bottom: 5.5rem !important;
   }
-  .main-img {
-    height: 30rem;
-    margin-top: -15rem;
-    padding-top: 2rem;
-    max-width: 21rem;
-    transform: translate(0%) !important;
-    margin-left: auto;
-    margin-right: auto;
+  ._w-tabs.is-why {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.75rem !important;
+  }
+  ._w-tabs__menu.is-why {
+    width: 100% !important;
+    max-width: none !important;
+  }
+  ._w-tabs__content.is-why {
+    width: 100% !important;
+    min-width: 0 !important;
+    flex: none !important;
+    margin-right: 0 !important;
+    height: auto !important;
+    padding: 1.25rem !important;
+  }
+  ._w-tabs__pane-img img {
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+  }
+  .reviews__wr {
+    width: 100% !important;
   }
   .reviews__cont {
     display: flex;
     overflow-x: auto;
-    gap: 1.25rem;
+    gap: 1.1rem;
     padding-bottom: 1rem;
     scroll-snap-type: x mandatory;
   }
   .reviews__cont .r-item {
-    flex: 0 0 280px;
+    flex: 0 0 265px !important;
+    height: 24rem !important;
     scroll-snap-align: start;
+  }
+  .reviews__cont .r-item.is-last {
+    min-width: 220px !important;
+    height: 24rem !important;
+  }
+  #chat .chat__padding {
+    height: auto !important;
+    min-height: 36rem;
+    padding-top: 3.5rem !important;
+    padding-bottom: 2.75rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 1.25rem !important;
+  }
+  #chat .chat__wr {
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 1rem !important;
+  }
+  #chat .chat__top,
+  #chat .chat__bottom {
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 0 !important;
+  }
+  #chat .chat__img {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 21rem !important;
+    height: 27rem !important;
+    margin: 0.75rem auto 0 !important;
+    display: flex !important;
+  }
+  .calculator__left {
+    height: auto !important;
+    min-height: 12.5rem !important;
+    padding: 2.25rem 1.5rem !important;
+  }
+  .calculator__left-info {
+    max-width: 19rem !important;
+  }
+  .calculator__left-title {
+    font-size: 1.5rem !important;
+    line-height: 1.2 !important;
+  }
+  .currency {
+    max-width: 100% !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    overflow: visible !important;
+    gap: 0.25rem !important;
   }
   .about__content {
     flex-direction: column !important;
@@ -90,37 +163,55 @@ body {
   .faq__left {
     position: static !important;
   }
+  .cta__padding {
+    padding-top: 5.5rem !important;
+    padding-bottom: 6rem !important;
+  }
   .footer__wr {
     grid-template-columns: 1fr !important;
-    gap: 2.5rem !important;
+    gap: 2.25rem !important;
   }
 }
 
 @media (max-width: 639px) {
   .hero__title {
-    font-size: 2.15rem !important;
+    font-size: 2.05rem !important;
     line-height: 1.15 !important;
   }
   .section-title-48 {
-    font-size: 2rem !important;
+    font-size: 1.9rem !important;
     line-height: 1.14 !important;
   }
+  .partners__text-b {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    max-width: 100% !important;
+  }
+  .partners__title {
+    font-size: 1.95rem !important;
+    line-height: 1.14 !important;
+    text-align: center !important;
+  }
   .button-group {
-    flex-direction: column;
-    width: 100%;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 21rem !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
   }
   .hero__btn,
   .hero__btn .btn {
-    width: 100%;
-  }
-  .main-img {
-    height: 25rem;
-    margin-top: -12rem;
-    max-width: 18rem;
+    width: 100% !important;
+    justify-content: center !important;
   }
   .calc__header {
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
   }
+  .footer__padding {
+    padding-top: 3.5rem !important;
+    padding-bottom: 2rem !important;
+  }
 }
+

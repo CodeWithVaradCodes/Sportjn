@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, CheckCheck, ChevronLeft, Phone, Video, X } from 'lucide-react';
+import { ArrowUpRight, CheckCheck, ChevronLeft, ChevronRight, Phone, Video, X } from 'lucide-react';
 import {
   CREATOR_COMMUNITY_STORIES,
   LOCAL_PARTNERS,
@@ -291,8 +291,26 @@ export function CommunityMeetChat({ onOpenModal }: CommunityMeetChatProps) {
                   </div>
                 </div>
 
-                {/* Horizontal Partner Cards Slider */}
-                <div className="gallery-wr">
+                {/* Uniform Horizontal Partner Cards Slider with Floating Side Arrows */}
+                <div className="gallery-wr relative">
+                  <button
+                    type="button"
+                    aria-label="Previous partner"
+                    onClick={() => scrollTrack(meetTrackRef.current, 'prev')}
+                    className="flex absolute left-1 sm:left-2 md:-left-5 top-[42%] -translate-y-1/2 z-30 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#35445f]/95 hover:bg-[#1c2536] text-white border border-white/25 shadow-[0_10px_26px_rgba(20,25,40,0.28)] items-center justify-center cursor-pointer transition-transform hover:scale-105"
+                  >
+                    <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+                  </button>
+
+                  <button
+                    type="button"
+                    aria-label="Next partner"
+                    onClick={() => scrollTrack(meetTrackRef.current, 'next')}
+                    className="flex absolute right-1 sm:right-2 md:-right-5 top-[42%] -translate-y-1/2 z-30 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#35445f]/95 hover:bg-[#1c2536] text-white border border-white/25 shadow-[0_10px_26px_rgba(20,25,40,0.28)] items-center justify-center cursor-pointer transition-transform hover:scale-105"
+                  >
+                    <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                  </button>
+
                   <div className="swiper is-gallery w-dyn-list">
                     <div
                       ref={meetTrackRef}
@@ -311,19 +329,23 @@ export function CommunityMeetChat({ onOpenModal }: CommunityMeetChatProps) {
                         <div
                           key={`${partner.city}-${partner.name}`}
                           role="listitem"
-                          className="swiper-slide is-gallery w-dyn-item group"
+                          className="swiper-slide is-gallery w-dyn-item group !w-[252px] sm:!w-[276px] md:!w-[294px] !h-auto shrink-0"
                           style={{ flex: '0 0 auto' }}
                         >
                           <a
                             href={partner.instagram}
                             target="_blank"
                             rel="noreferrer"
-                            className="relative w-inline-block block overflow-hidden rounded-[1.5rem] bg-[#14171f]"
+                            className="relative w-inline-block block overflow-hidden rounded-[1.5rem] bg-[#14171f] !w-full !h-[348px] sm:!h-[378px] md:!h-[404px]"
                           >
                             <img
                               src={partner.image}
                               alt={`${partner.name} - ${partner.city}`}
-                              className="img-100--cover object-top"
+                              className="!w-full !h-full !object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                            />
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/80 via-black/35 to-transparent"
                             />
                             <div className="meet__item">
                               <div className="meet__item-wr">
@@ -349,13 +371,14 @@ export function CommunityMeetChat({ onOpenModal }: CommunityMeetChatProps) {
                             </div>
                           </a>
 
-                          <div className="item-btn-cursor">
+                          <div className="mt-3.5 flex justify-start">
                             <button
                               type="button"
                               onClick={() => onOpenModal('contact')}
-                              className="btn cursor-partner w-inline-block border-0 cursor-pointer"
+                              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#d391bd] hover:bg-[#b2759d] text-white text-xs sm:text-[13px] font-semibold border-0 cursor-pointer transition-colors max-w-full"
                             >
-                              <div className="btn-text-nowrap">{partner.cta}</div>
+                              <span className="w-1.5 h-1.5 rounded-full bg-white shrink-0" />
+                              <span className="truncate">{partner.cta}</span>
                             </button>
                           </div>
                         </div>
@@ -368,25 +391,6 @@ export function CommunityMeetChat({ onOpenModal }: CommunityMeetChatProps) {
                         className="swiper-scrollbar-drag h-full"
                         style={{ width: `${Math.min(100, meetProgress * 100)}%` }}
                       />
-                    </div>
-
-                    <div className="swiper-btns is-gallery">
-                      <button
-                        type="button"
-                        aria-label="Previous partner"
-                        onClick={() => scrollTrack(meetTrackRef.current, 'prev')}
-                        className="swiper-btn-prev is-gallery border-0 cursor-pointer"
-                      >
-                        <img src={MP_ASSETS.leftArrow} alt="Previous" />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label="Next partner"
-                        onClick={() => scrollTrack(meetTrackRef.current, 'next')}
-                        className="swiper-btn-next is-gallery border-0 cursor-pointer"
-                      >
-                        <img src={MP_ASSETS.rightArrow} alt="Next" />
-                      </button>
                     </div>
                   </div>
                 </div>

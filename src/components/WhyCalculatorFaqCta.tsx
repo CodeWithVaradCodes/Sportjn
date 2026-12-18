@@ -771,36 +771,27 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                   </div>
                 </div>
 
-                <div className="div-block-50">
+                <div className="relative z-20 flex flex-col sm:flex-row items-center justify-center gap-3.5 mt-2 w-full sm:w-auto px-4">
                   <button
                     type="button"
                     onClick={() => onOpenModal('signup-creator')}
-                    className="btn pink-with-icon w-inline-block border-0 cursor-pointer"
+                    className="btn pink-with-icon w-inline-block border-0 cursor-pointer w-full sm:w-auto justify-center"
                   >
                     <div className="btn__icon">
                       <img src={MP_ASSETS.ctaCameraIcon} alt="" className="img-100" />
                     </div>
                     <div>{t.ctaBanner.btnCreator}</div>
                   </button>
-                </div>
 
-                <div className="selfservice-btns">
-                  <button
-                    type="button"
-                    onClick={() => onOpenModal('signup-brand')}
-                    className="btn pink-with-icon w-inline-block border-0 cursor-pointer"
-                  >
-                    <div className="btn__icon">
-                      <img src={MP_ASSETS.creatorBtnIcon} alt="" className="img-100" />
-                    </div>
-                    <div>{t.ctaBanner.btnBrand}</div>
-                  </button>
                   <button
                     type="button"
                     onClick={() => onOpenModal('book-demo')}
-                    className="btn is-white w-inline-block border-0 cursor-pointer"
+                    className="btn gray-with-icon w-inline-block border-0 cursor-pointer w-full sm:w-auto justify-center"
                   >
-                    <div>{t.ctaBanner.btnMeeting}</div>
+                    <div className="btn__icon">
+                      <img src={MP_ASSETS.brandBtnIcon} alt="" className="image-8 img-100" />
+                    </div>
+                    <div>Book Up As A Brand</div>
                   </button>
                 </div>
               </div>

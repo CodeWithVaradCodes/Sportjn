@@ -63,20 +63,12 @@ function HoverPeekBubbleButton({
       {/* Clipped Peek Stage Right Behind/Above Button Top Edge */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-[30px] left-1/2 -translate-x-1/2 w-16 h-[38px] overflow-hidden z-[4] flex items-end justify-center"
+        className="pointer-events-none absolute -top-[28px] left-1/2 -translate-x-1/2 w-16 h-[32px] overflow-hidden z-[4] flex items-end justify-center"
       >
         <motion.div
           initial={false}
-          animate={
-            hovered
-              ? { y: 4, opacity: 1, scale: 1 }
-              : { y: 36, opacity: 0.2, scale: 0.9 }
-          }
-          transition={
-            hovered
-              ? { type: 'spring', stiffness: 280, damping: 22, mass: 0.75 }
-              : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }
-          }
+          animate={{ y: hovered ? 3 : 34 }}
+          transition={{ duration: 0.24, ease: 'linear' }}
           className="w-11 h-9 rounded-t-full bg-gradient-to-b from-[#7cc4ff] via-[#3b82f6] to-[#1d4ed8] border border-[#bfdbfe]/80 shadow-[0_6px_18px_rgba(37,99,235,0.45),inset_0_2px_4px_rgba(255,255,255,0.6)] flex items-start justify-center pt-2 gap-1.5"
         >
           {[0, 1].map((eye) => (
@@ -181,7 +173,7 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
       <header id="hero" className="hero">
         <div className="padding-global">
           <div className="w-layout-blockcontainer container-large w-container">
-            <div className="hero__padding !pt-[9.5vh] md:!pt-[11vh]">
+            <div className="hero__padding !pt-[6.75rem] sm:!pt-[7.25rem] lg:!pt-[11vh]">
               <div className="hero__wr !justify-start gap-3.5 md:gap-4">
                 <div className="hero__b-top">
                   <div className="overflow-hidden">
@@ -354,7 +346,7 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
       <section ref={productSectionRef} id="product" className="product bg-white">
         <div className="padding-global">
           <div className="w-layout-blockcontainer container-large w-container">
-            <div className="product__wr !h-auto min-h-screen flex flex-col items-center justify-start pt-14 md:pt-20 pb-[280px] sm:pb-[320px] lg:pb-12">
+            <div className="product__wr !h-auto lg:min-h-screen flex flex-col items-center justify-start pt-14 md:pt-20 pb-14 lg:pb-12">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={inProductView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
@@ -370,16 +362,26 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
                 </p>
               </motion.div>
 
-              {/* Max 4 Animated Frosted-Glass Performance Metrics surrounding the center hand phone */}
+              {/* Clean self-contained interactive phone preview for Mobile & Tablet (hand phone hidden on <lg) */}
+              <div className="lg:hidden relative mt-8 mb-4 w-[248px] sm:w-[272px] h-[488px] sm:h-[526px] mx-auto">
+                <div className="relative w-full h-full rounded-[2.6rem] border-[3px] border-[#0e1116] ring-[1.5px] ring-black/15 bg-[#0e1116] shadow-[0_24px_56px_rgba(20,25,40,0.22)] overflow-hidden">
+                  <PhoneFeedScreen stage={feedStage} />
+                </div>
+                <span aria-hidden="true" className="pointer-events-none absolute -left-[3px] top-[24%] w-[2.5px] h-7 rounded-l bg-gradient-to-b from-[#4b5563] to-[#1f2937]" />
+                <span aria-hidden="true" className="pointer-events-none absolute -left-[3px] top-[34%] w-[2.5px] h-7 rounded-l bg-gradient-to-b from-[#4b5563] to-[#1f2937]" />
+                <span aria-hidden="true" className="pointer-events-none absolute -right-[3px] top-[29%] w-[2.5px] h-10 rounded-r bg-gradient-to-b from-[#4b5563] to-[#1f2937]" />
+              </div>
+
+              {/* Max 4 Animated Frosted-Glass Performance Metrics surrounding the center phone */}
               <FeedMetricsOverlay stage={feedStage} />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Sticky Hand Holding Smartphone: rises from bottom on load -> glides & transforms into IG feed on scroll */}
+      {/* Desktop Sticky Hand Holding Smartphone (hidden on mobile & tablet per user request) */}
       <motion.div
-        className="main-img"
+        className="main-img hidden lg:flex"
         style={{
           x: handTranslateX,
           y: handTranslateY,
