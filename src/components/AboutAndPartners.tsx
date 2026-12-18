@@ -1,13 +1,17 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { MP_ASSETS, SPORTIN_AGENCY } from '../data/metapicExactData';
-import { PortalRoute, TwoDoorsPortal } from './TwoDoorsPortal';
+import { ArrowUpRight } from 'lucide-react';
+import { MP_ASSETS } from '../data/metapicExactData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { AppRoute } from './Footer';
+import { TwoDoorsPortal } from './TwoDoorsPortal';
 
 interface AboutAndPartnersProps {
-  onNavigate: (route: PortalRoute) => void;
+  onNavigate: (route: AppRoute) => void;
 }
 
 export function AboutAndPartners({ onNavigate }: AboutAndPartnersProps) {
+  const { t } = useLanguage();
   const partnersRef = useRef<HTMLElement | null>(null);
   const { scrollYProgress: partnersProgress } = useScroll({
     target: partnersRef,
@@ -33,12 +37,22 @@ export function AboutAndPartners({ onNavigate }: AboutAndPartnersProps) {
                     transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                     className="section-title-48"
                   >
-                    Where Horsemanship Meets Measurable Performance
+                    {t.aboutHome.title}
                   </motion.h2>
                   <div className="head-wr">
                     <div className="p3-16-regular text-color-subtitle_whitebg">
-                      Founded in {SPORTIN_AGENCY.foundedYear} in Skurup by elite rider {SPORTIN_AGENCY.founder} ({SPORTIN_AGENCY.legalEntity}). Specialized talent representation, UGC production, and horse-savvy casting.
+                      {t.aboutHome.subtitle}
                     </div>
+                  </div>
+                  <div className="mt-5 flex justify-center">
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('/about')}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1c1c1c] hover:bg-[#35445f] text-white text-xs sm:text-sm font-semibold border-0 cursor-pointer transition-colors"
+                    >
+                      <span>{t.aboutHome.fullStoryBtn}</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </button>
                   </div>
                 </div>
 
@@ -52,7 +66,7 @@ export function AboutAndPartners({ onNavigate }: AboutAndPartnersProps) {
                         onClick={() => onNavigate('/for-brands')}
                         className="btn pink-with-dot w-inline-block border-0 cursor-pointer"
                       >
-                        <div>Explore For Brands</div>
+                        <div>{t.aboutHome.forBrandsBtn}</div>
                       </button>
                     </div>
                     <a
@@ -79,17 +93,15 @@ export function AboutAndPartners({ onNavigate }: AboutAndPartnersProps) {
                         <div className="about__item-cont">
                           <div className="about__item-info">
                             <div className="about__item-label">
-                              <div className="about__text">For Brands</div>
+                              <div className="about__text">{t.aboutHome.forBrandsTag}</div>
                             </div>
                             <div className="about__item-group">
                               <div className="about__item-b">
                                 <h3 className="about__item-title">
-                                  Launch with riders who actually convert
+                                  {t.aboutHome.forBrandsTitle}
                                 </h3>
                               </div>
-                              <p className="p3-16-regular">
-                                Shortlists in 2–3 business days, {SPORTIN_AGENCY.metrics.avgEngagement} avg campaign engagement, and {SPORTIN_AGENCY.metrics.ugcAssetsDelivered} ad-ready equestrian &amp; sport assets.
-                              </p>
+                              <p className="p3-16-regular">{t.aboutHome.forBrandsDesc}</p>
                             </div>
                           </div>
                         </div>
@@ -105,7 +117,7 @@ export function AboutAndPartners({ onNavigate }: AboutAndPartnersProps) {
                         onClick={() => onNavigate('/for-creators')}
                         className="btn white-with-dot w-inline-block border-0 cursor-pointer"
                       >
-                        <div>Explore For Creators</div>
+                        <div>{t.aboutHome.forCreatorsBtn}</div>
                       </button>
                     </div>
                     <a
@@ -132,17 +144,15 @@ export function AboutAndPartners({ onNavigate }: AboutAndPartnersProps) {
                         <div className="about__item-cont">
                           <div className="about__item-info">
                             <div className="about__item-label">
-                              <div className="about__text">For Creators</div>
+                              <div className="about__text">{t.aboutHome.forCreatorsTag}</div>
                             </div>
                             <div className="about__item-group">
                               <div className="about__item-b">
                                 <h3 className="about__item-title">
-                                  Grow your rider career with protection
+                                  {t.aboutHome.forCreatorsTitle}
                                 </h3>
                               </div>
-                              <p className="p3-16-regular">
-                                Proactive Nordic pitching, {SPORTIN_AGENCY.metrics.contractValueGrowth} Year-1 contract value growth, and fair fee &amp; exclusivity terms around your competition calendar.
-                              </p>
+                              <p className="p3-16-regular">{t.aboutHome.forCreatorsDesc}</p>
                             </div>
                           </div>
                         </div>
@@ -156,7 +166,7 @@ export function AboutAndPartners({ onNavigate }: AboutAndPartnersProps) {
         </div>
       </section>
 
-      {/* SECTION 4: KINETIC SCRUB TEXT WITH ANIMATED SPAN PILLS — "SportIN Sweden" replacing "three simple steps" */}
+      {/* SECTION 4: KINETIC SCRUB TEXT WITH ANIMATED SPAN PILLS — "SportIN Sweden" */}
       <section id="partners" ref={partnersRef} className="partners">
         <div className="padding-global">
           <div className="w-layout-blockcontainer container-865 w-container">
@@ -170,7 +180,7 @@ export function AboutAndPartners({ onNavigate }: AboutAndPartnersProps) {
                   className="partners__text-b _1"
                 >
                   <motion.div style={{ opacity: wordOpacity }} className="partners__title">
-                    Turn your
+                    {t.kinetic.line1a}
                   </motion.div>
                   <motion.div
                     style={{ width: pill1Width }}
@@ -179,7 +189,7 @@ export function AboutAndPartners({ onNavigate }: AboutAndPartnersProps) {
                     <div className="span-bg-1" />
                   </motion.div>
                   <motion.div style={{ opacity: wordOpacity }} className="partners__title">
-                    content into
+                    {t.kinetic.line1b}
                   </motion.div>
                 </motion.div>
 
@@ -191,8 +201,7 @@ export function AboutAndPartners({ onNavigate }: AboutAndPartnersProps) {
                   className="partners__text-b _2"
                 >
                   <motion.div style={{ opacity: wordOpacity }} className="partners__title">
-                    <span>in</span>
-                    <span className="gradient-1">come — powered</span>
+                    <span className="gradient-1">{t.kinetic.line2a}</span>
                   </motion.div>
                   <motion.div
                     style={{ width: pill2Width }}
@@ -201,7 +210,7 @@ export function AboutAndPartners({ onNavigate }: AboutAndPartnersProps) {
                     <div className="span-bg-2" />
                   </motion.div>
                   <motion.div style={{ opacity: wordOpacity }} className="partners__title">
-                    by
+                    {t.kinetic.line2b}
                   </motion.div>
                 </motion.div>
 
@@ -213,7 +222,7 @@ export function AboutAndPartners({ onNavigate }: AboutAndPartnersProps) {
                   className="partners__text-b _3"
                 >
                   <motion.div style={{ opacity: wordOpacity }} className="partners__title">
-                    <span className="gradient-1">SportIN Sweden</span>
+                    <span className="gradient-1">{t.kinetic.line3}</span>
                   </motion.div>
                 </motion.div>
               </div>
@@ -222,7 +231,7 @@ export function AboutAndPartners({ onNavigate }: AboutAndPartnersProps) {
         </div>
       </section>
 
-      {/* SECTION 5: TWO ANIMATED DOORS (For Creators / For Brands Portal) */}
+      {/* SECTION 5: TWO ANIMATED DOORS (For Creators / For Brands 3D Zoom Portal) */}
       <TwoDoorsPortal onNavigate={onNavigate} />
     </>
   );

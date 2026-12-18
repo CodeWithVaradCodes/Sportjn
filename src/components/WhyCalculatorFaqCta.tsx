@@ -11,6 +11,8 @@ import {
   WHY_CREATORS_TABS,
 } from '../data/metapicExactData';
 import { MetapicLogo } from './MetapicLogo';
+import { ReviewsSection } from './ReviewsSection';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface WhyCalculatorFaqCtaProps {
   onOpenModal: (flow: ModalFlowType) => void;
@@ -65,6 +67,7 @@ function WhyTabIcon({ idx }: { idx: number }) {
 }
 
 export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
+  const { t } = useLanguage();
   const [activeWhyIdx, setActiveWhyIdx] = useState(0);
   const [calcMode, setCalcMode] = useState<'creators' | 'brands'>('creators');
   const [currency, setCurrency] = useState<CurrencyCode>('SEK');
@@ -152,7 +155,7 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                   transition={{ duration: 0.6 }}
                   className="section-title-48"
                 >
-                  Why Riders &amp; Brands Choose SportIN Sweden
+                  {t.why.heading}
                 </motion.h2>
 
                 <div className="why__tabs">
@@ -230,10 +233,10 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                     transition={{ duration: 0.6 }}
                     className="section-title-48"
                   >
-                    Partnership &amp; ROI Calculator
+                    {t.calculator.title}
                   </motion.h2>
                   <div className="p3-16-regular text-color-subtitle_whitebg split-3">
-                    Switch between For Creators and For Brands to estimate real SportIN Sweden partnerships
+                    {t.calculator.subtitle}
                   </div>
                 </div>
 
@@ -244,8 +247,8 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                       <div className="calculator__left-info">
                         <h3 className="calculator__left-title">
                           {calcMode === 'creators'
-                            ? 'Estimate monthly income on SportIN Sweden'
-                            : 'Calculate creator campaign cost & reach'}
+                            ? t.calculator.creatorHeading
+                            : t.calculator.brandHeading}
                         </h3>
                       </div>
                       <div className="calculation__logo flex items-center">
@@ -280,7 +283,7 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                                   : 'bg-transparent text-[#35445f] hover:text-black'
                               }`}
                             >
-                              For Creators
+                              {t.calculator.forCreatorsBtn}
                             </button>
                             <button
                               type="button"
@@ -291,7 +294,7 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                                   : 'bg-transparent text-[#35445f] hover:text-black'
                               }`}
                             >
-                              For Brands
+                              {t.calculator.forBrandsBtn}
                             </button>
                           </div>
                         </div>
@@ -328,7 +331,7 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                               <div className="c-form__currency">
                                 <div className="c-form__b-title">
                                   <h3 className="c-form__title">
-                                    Estimated monthly earnings
+                                    {t.calculator.creatorHeading}
                                   </h3>
                                   <div className="w-layout-hflex flex-center tabular-nums">
                                     {currCfg.symbolPosition === 'prefix' && (
@@ -351,7 +354,7 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                                         {followers.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0')}
                                       </div>
                                       <div className="rebuild-title">
-                                        Creator audience size
+                                        {t.calculator.followersLabel}
                                       </div>
                                     </div>
                                     <div className="range__track relative">
@@ -394,7 +397,7 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                                       <div className="range__value tabular-nums">
                                         {engagementRate.toFixed(1)}%
                                       </div>
-                                      <div className="rebuild-title">Avg engagement rate</div>
+                                      <div className="rebuild-title">{t.calculator.erLabel}</div>
                                     </div>
                                     <div className="range__track relative">
                                       <div
@@ -434,7 +437,7 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                                   <div className="range__wr">
                                     <div className="range__info is-square">
                                       <div className="range__value tabular-nums">{campaignsPerMonth}</div>
-                                      <div className="rebuild-title">Campaigns / month</div>
+                                      <div className="rebuild-title">{t.calculator.campaignsLabel}</div>
                                     </div>
                                     <div className="range__track relative">
                                       <div
@@ -478,7 +481,7 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                               <div className="c-form__currency">
                                 <div className="c-form__b-title">
                                   <h3 className="c-form__title">
-                                    Total investment ({brandStats.expectedPosts} Reels · ~{brandStats.estimatedReachK}K reach)
+                                    {brandStats.expectedPosts} {t.calculator.assetsLabel} · ~{brandStats.estimatedReachK}K {t.calculator.estReachLabel}
                                   </h3>
                                   <div className="w-layout-hflex flex-center tabular-nums">
                                     {currCfg.symbolPosition === 'prefix' && (
@@ -490,7 +493,7 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                                     )}
                                   </div>
                                   <div className="mt-1 text-xs font-medium text-[#35445f]">
-                                    Cost per published asset:{' '}
+                                    {t.calculator.costPerReelLabel}:{' '}
                                     <strong className="text-black tabular-nums">
                                       {currCfg.symbolPosition === 'prefix' ? currCfg.symbol : ''}
                                       {brandStats.costPerVideoFormatted}
@@ -506,7 +509,7 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                                   <div className="range__wr">
                                     <div className="range__info is-square">
                                       <div className="range__value tabular-nums">{brandCreatorsCount}</div>
-                                      <div className="rebuild-title">Number of creators</div>
+                                      <div className="rebuild-title">{t.calculator.creatorsCountLabel}</div>
                                     </div>
                                     <div className="range__track relative">
                                       <div
@@ -546,7 +549,7 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                                   <div className="range__wr">
                                     <div className="range__info is-square">
                                       <div className="range__value tabular-nums">{publishRatePct}%</div>
-                                      <div className="rebuild-title">Expected publish rate</div>
+                                      <div className="rebuild-title">{t.calculator.publishRateLabel}</div>
                                     </div>
                                     <div className="range__track relative">
                                       <div
@@ -590,7 +593,7 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                                           .toString()
                                           .replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0')}
                                       </div>
-                                      <div className="rebuild-title">Budget / creator ({currency})</div>
+                                      <div className="rebuild-title">{t.calculator.budgetPerCreatorLabel} ({currency})</div>
                                     </div>
                                     <div className="range__track relative">
                                       <div
@@ -638,6 +641,9 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
         </div>
       </section>
 
+      {/* SECTION 10.5: VERIFIED BRAND & CREATOR REVIEWS (Before FAQ) */}
+      <ReviewsSection />
+
       {/* SECTION 11: FAQ (#faq) */}
       <section id="faq" className="faq">
         <div className="padding-global">
@@ -656,11 +662,11 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                   <div className="section-b-title">
                     <div className="who_h-wr">
                       <h2 className="section-title-48 is-faq">
-                        What would you like to know?
+                        {t.faq.heading}
                       </h2>
                     </div>
                     <div className="p3-16-regular text-color-subtitle_whitebg is-faq split-3">
-                      Key information for creators and brands working with SportIN Sweden.
+                      {t.faq.subtitle}
                     </div>
                   </div>
                 </div>
@@ -671,9 +677,9 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                     <div className="f-tabs__menu w-tab-menu">
                       {(
                         [
-                          { id: 'general', label: 'General Questions', cls: '_1' },
-                          { id: 'brands', label: 'For Brands', cls: '_2' },
-                          { id: 'creators', label: 'For Creators', cls: '_3' },
+                          { id: 'general', label: t.faq.tabGeneral, cls: '_1' },
+                          { id: 'brands', label: t.faq.tabBrands, cls: '_2' },
+                          { id: 'creators', label: t.faq.tabCreators, cls: '_3' },
                         ] as const
                       ).map((tab) => {
                         const active = faqTab === tab.id;
@@ -756,11 +762,11 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
               <div className="cta__wr">
                 <div className="section-b-title">
                   <h2 className="section-title-48 text-color-black">
-                    Ready to scale authentic equestrian &amp; sport collaborations?
+                    {t.ctaBanner.heading}
                   </h2>
                   <div className="mw-418">
                     <div className="p3-16-regular text-color-black">
-                      Connect with SportIN Sweden in Skurup — proactive creator management, all-weather UGC, and 2–3 day talent shortlists across Sweden &amp; the Nordics.
+                      {t.ctaBanner.subtitle}
                     </div>
                   </div>
                 </div>
@@ -774,7 +780,7 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                     <div className="btn__icon">
                       <img src={MP_ASSETS.ctaCameraIcon} alt="" className="img-100" />
                     </div>
-                    <div>Apply as a Creator</div>
+                    <div>{t.ctaBanner.btnCreator}</div>
                   </button>
                 </div>
 
@@ -787,14 +793,14 @@ export function WhyCalculatorFaqCta({ onOpenModal }: WhyCalculatorFaqCtaProps) {
                     <div className="btn__icon">
                       <img src={MP_ASSETS.creatorBtnIcon} alt="" className="img-100" />
                     </div>
-                    <div>Launch Brand Brief</div>
+                    <div>{t.ctaBanner.btnBrand}</div>
                   </button>
                   <button
                     type="button"
                     onClick={() => onOpenModal('book-demo')}
                     className="btn is-white w-inline-block border-0 cursor-pointer"
                   >
-                    <div>Book a Meeting</div>
+                    <div>{t.ctaBanner.btnMeeting}</div>
                   </button>
                 </div>
               </div>

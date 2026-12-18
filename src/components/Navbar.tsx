@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ModalFlowType } from '../data/metapicExactData';
+import { LANGUAGE_OPTIONS, useLanguage } from '../i18n/LanguageContext';
 import { AppRoute } from './Footer';
 import { MetapicLogo } from './MetapicLogo';
 
@@ -9,18 +10,9 @@ interface NavbarProps {
   onNavigate: (route: AppRoute, sectionId?: string) => void;
 }
 
-const LANGUAGES = [
-  'English',
-  'Swedish',
-  'Danish',
-  'Norwegian',
-  'German',
-  'Dutch',
-];
-
 export function Navbar({ currentRoute, onOpenModal, onNavigate }: NavbarProps) {
+  const { lang, setLang, t } = useLanguage();
   const [langOpen, setLangOpen] = useState(false);
-  const [selectedLang, setSelectedLang] = useState('En');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [appBannerDismissed, setAppBannerDismissed] = useState(() => {
     try {
@@ -84,14 +76,14 @@ export function Navbar({ currentRoute, onOpenModal, onNavigate }: NavbarProps) {
           className="md:hidden fixed top-0 left-0 right-0 z-[99999] flex items-center gap-[10px] px-3 h-[44px] bg-black text-white text-[13px] leading-[1.2] border-b border-white/10"
         >
           <span className="flex-1 min-w-0 whitespace-nowrap overflow-hidden text-ellipsis">
-            SportIN Sweden · Skurup Equestrian &amp; Sport Agency
+            {t.nav.mobileBar}
           </span>
           <button
             type="button"
             onClick={() => onOpenModal('book-demo')}
-            className="flex-none inline-block px-3.5 py-1 rounded-full border-[1.5px] border-white bg-transparent text-white text-[12px] font-semibold cursor-pointer"
+            className="flex-none inline-block px-3.5 py-1 rounded-full border-[1.5px] border-white bg-transparent text-white text-[12px] font-semibold cursor-pointer whitespace-nowrap"
           >
-            Book meeting
+            {t.nav.mobileBarBtn}
           </button>
           <button
             type="button"
@@ -111,7 +103,8 @@ export function Navbar({ currentRoute, onOpenModal, onNavigate }: NavbarProps) {
           transform: navHidden ? 'translateY(-110%)' : 'translateY(0)',
           transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.5s',
           top: !appBannerDismissed ? undefined : '0px',
-          backgroundColor: currentRoute !== '/' ? '#0a0a0c' : undefined,
+          backgroundColor: currentRoute !== '/' ? 'rgba(11, 13, 20, 0.86)' : undefined,
+          backdropFilter: currentRoute !== '/' ? 'blur(14px)' : undefined,
         }}
       >
         <div role="banner" data-collapse="medium" className="nav w-nav">
@@ -155,22 +148,24 @@ export function Navbar({ currentRoute, onOpenModal, onNavigate }: NavbarProps) {
                     e.preventDefault();
                     handleLinkNav('/', 'hero');
                   }}
-                  className={`nav__link w-nav-link ${
+                  className={`nav__link w-nav-link whitespace-nowrap ${
                     currentRoute === '/' ? 'pink w--current' : ''
                   }`}
                 >
-                  Home
+                  {t.nav.home}
                 </a>
 
                 <a
-                  href="/#about"
+                  href="/about"
                   onClick={(e) => {
                     e.preventDefault();
-                    handleLinkNav('/', 'about');
+                    handleLinkNav('/about');
                   }}
-                  className="nav__link w-nav-link"
+                  className={`nav__link w-nav-link whitespace-nowrap ${
+                    currentRoute === '/about' ? 'pink w--current' : ''
+                  }`}
                 >
-                  About
+                  {t.nav.about}
                 </a>
 
                 {/* Mobile Single CTA Control */}
@@ -183,7 +178,7 @@ export function Navbar({ currentRoute, onOpenModal, onNavigate }: NavbarProps) {
                     }}
                     className="col-span-2 bg-[#46546d] hover:bg-[#35445f] text-white rounded-full px-6 py-3 text-sm font-semibold border-0 cursor-pointer transition-colors"
                   >
-                    Book a meeting
+                    {t.nav.bookMeeting}
                   </button>
                 </div>
               </nav>
@@ -213,7 +208,7 @@ export function Navbar({ currentRoute, onOpenModal, onNavigate }: NavbarProps) {
                         </svg>
                       </div>
                     </div>
-                    <div className="drd-lang__text">{selectedLang}</div>
+                    <div className="drd-lang__text">{lang}</div>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="11"
@@ -235,25 +230,25 @@ export function Navbar({ currentRoute, onOpenModal, onNavigate }: NavbarProps) {
                   {langOpen && (
                     <nav className="drd-lang__list w-dropdown-list w--open">
                       <div className="text-[13px] font-semibold text-[#1c2434]">
-                        Choose your language
+                        {t.nav.chooseLang}
                       </div>
                       <div className="w-locales-list">
                         <div role="list" className="locales-list w-locales-items">
-                          {LANGUAGES.map((lang) => {
-                            const isCurrent = selectedLang === lang.slice(0, 2);
+                          {LANGUAGE_OPTIONS.map((opt) => {
+                            const isCurrent = lang === opt.code;
                             return (
-                              <div key={lang} role="listitem" className="locale w-locales-item">
+                              <div key={opt.code} role="listitem" className="locale w-locales-item">
                                 <button
                                   type="button"
                                   onClick={() => {
-                                    setSelectedLang(lang.slice(0, 2));
+                                    setLang(opt.code);
                                     setLangOpen(false);
                                   }}
                                   className={`locale-link bg-transparent border-0 text-left cursor-pointer w-full ${
                                     isCurrent ? 'w--current font-semibold text-[#1c2434]' : 'text-[#444b5a]'
                                   }`}
                                 >
-                                  {lang}
+                                  {opt.label}
                                 </button>
                               </div>
                             );
@@ -271,7 +266,7 @@ export function Navbar({ currentRoute, onOpenModal, onNavigate }: NavbarProps) {
                     onClick={() => onOpenModal('book-demo')}
                     className="bg-[#46546d] hover:bg-[#35445f] text-white rounded-full px-5 py-2.5 text-[14px] font-semibold leading-none border-0 cursor-pointer transition-colors whitespace-nowrap"
                   >
-                    Book a meeting
+                    {t.nav.bookMeeting}
                   </button>
                 </div>
               </div>

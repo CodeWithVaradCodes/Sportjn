@@ -5,17 +5,19 @@ import {
   OFFICE_LOCATIONS_COL2,
   SPORTIN_AGENCY,
 } from '../data/metapicExactData';
+import { useLanguage } from '../i18n/LanguageContext';
 import { MetapicLogo } from './MetapicLogo';
 import { PortalRoute } from './TwoDoorsPortal';
 
-export type AppRoute = PortalRoute | '/404';
+export type AppRoute = PortalRoute | '/about' | '/404';
 
 interface FooterProps {
   onOpenModal: (flow: ModalFlowType) => void;
-  onNavigate: (route: AppRoute) => void;
+  onNavigate: (route: AppRoute, sectionId?: string) => void;
 }
 
 export function Footer({ onOpenModal, onNavigate }: FooterProps) {
+  const { t } = useLanguage();
   const [openItem, setOpenItem] = useState<string | null>('Headquarters');
 
   const renderLocationItem = (office: { city: string; address: string }) => {
@@ -47,15 +49,21 @@ export function Footer({ onOpenModal, onNavigate }: FooterProps) {
     );
   };
 
-  const navItems: { label: string; route?: AppRoute; hash?: string; flow?: ModalFlowType }[] = [
-    { label: 'Home', route: '/' },
-    { label: 'For Creators', route: '/for-creators' },
-    { label: 'For Brands', route: '/for-brands' },
-    { label: 'Creator Community', hash: '#reviews' },
-    { label: 'ROI Calculator', hash: '#calculator' },
-    { label: 'FAQ', hash: '#faq' },
-    { label: 'Book a Meeting', flow: 'book-demo' },
-    { label: '404 Page', route: '/404' },
+  const navItems: {
+    label: string;
+    route?: AppRoute;
+    sectionId?: string;
+    flow?: ModalFlowType;
+  }[] = [
+    { label: t.footer.links.home, route: '/' },
+    { label: t.footer.links.about, route: '/about' },
+    { label: t.footer.links.forCreators, route: '/for-creators' },
+    { label: t.footer.links.forBrands, route: '/for-brands' },
+    { label: t.footer.links.reviews, route: '/', sectionId: 'client-reviews' },
+    { label: t.footer.links.calculator, route: '/', sectionId: 'calculator' },
+    { label: t.footer.links.faq, route: '/', sectionId: 'faq' },
+    { label: t.footer.links.bookMeeting, flow: 'book-demo' },
+    { label: t.footer.links.page404, route: '/404' },
   ];
 
   return (
@@ -64,19 +72,13 @@ export function Footer({ onOpenModal, onNavigate }: FooterProps) {
         <div className="w-layout-blockcontainer container-large w-container">
           <div className="footer__padding">
             <div className="footer__wr">
-              <h2 className="footer__title-2 _2">
-                Where horsemanship meets measurable performance
-              </h2>
+              <h2 className="footer__title-2 _2">{t.footer.tagline}</h2>
 
               <div className="footer__b-1">
-                <h2 className="footer__title-2 _1">
-                  Where horsemanship meets measurable performance
-                </h2>
+                <h2 className="footer__title-2 _1">{t.footer.tagline}</h2>
 
                 <div className="footer__b-location _1">
-                  <div className="footer__b-location-text">
-                    SportIN Sweden · Skurup Headquarters &amp; Legal Info:
-                  </div>
+                  <div className="footer__b-location-text">{t.footer.hqHeading}</div>
                   <div className="w-layout-grid f-location">
                     <div className="footer__location-list">
                       {OFFICE_LOCATIONS_COL1.map(renderLocationItem)}
@@ -100,24 +102,15 @@ export function Footer({ onOpenModal, onNavigate }: FooterProps) {
                     >
                       {item.label}
                     </button>
-                  ) : item.route ? (
+                  ) : (
                     <button
                       key={item.label}
                       type="button"
-                      onClick={() => onNavigate(item.route!)}
+                      onClick={() => onNavigate(item.route!, item.sectionId)}
                       className="footer__link bg-transparent border-0 text-left cursor-pointer"
                     >
                       {item.label}
                     </button>
-                  ) : (
-                    <a
-                      key={item.label}
-                      href={item.hash}
-                      onClick={() => onNavigate('/')}
-                      className="footer__link"
-                    >
-                      {item.label}
-                    </a>
                   )
                 )}
               </div>
@@ -125,15 +118,13 @@ export function Footer({ onOpenModal, onNavigate }: FooterProps) {
               {/* Contact CTA + Agency Details Card */}
               <div className="footer__b-3">
                 <div className="w-layout-vflex f-form__wr">
-                  <div className="f-form__title">
-                    Speak directly with Sofia Wugk Tofält &amp; the Skurup team
-                  </div>
+                  <div className="f-form__title">{t.footer.speakTitle}</div>
                   <button
                     type="button"
                     onClick={() => onOpenModal('contact')}
                     className="btn pink-with-icon with-dot w-inline-block border-0 cursor-pointer"
                   >
-                    <div>Contact Studio</div>
+                    <div>{t.footer.contactBtn}</div>
                   </button>
                 </div>
 
@@ -143,11 +134,17 @@ export function Footer({ onOpenModal, onNavigate }: FooterProps) {
                   </div>
                   <div>{SPORTIN_AGENCY.address}</div>
                   <div>
-                    <a href={`mailto:${SPORTIN_AGENCY.email}`} className="text-[#ffc5ec] no-underline hover:underline">
+                    <a
+                      href={`mailto:${SPORTIN_AGENCY.email}`}
+                      className="text-[#ffc5ec] no-underline hover:underline"
+                    >
                       {SPORTIN_AGENCY.email}
                     </a>
                     {' · '}
-                    <a href={`tel:${SPORTIN_AGENCY.phoneHref}`} className="text-white/90 no-underline hover:underline">
+                    <a
+                      href={`tel:${SPORTIN_AGENCY.phoneHref}`}
+                      className="text-white/90 no-underline hover:underline"
+                    >
                       {SPORTIN_AGENCY.phoneDisplay}
                     </a>
                   </div>
@@ -168,20 +165,28 @@ export function Footer({ onOpenModal, onNavigate }: FooterProps) {
                   <MetapicLogo variant="light" className="h-[24px] w-auto object-contain" />
                 </button>
                 <div className="footer__b-links-2">
-                  <a href="#faq" onClick={() => onNavigate('/')} className="f-link__policy">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/', 'faq')}
+                    className="f-link__policy bg-transparent border-0 cursor-pointer p-0"
+                  >
                     ICC Disclosure Compliance
-                  </a>
+                  </button>
                   <div className="footer-dot" />
-                  <a href="#faq" onClick={() => onNavigate('/')} className="f-link__policy">
-                    Equine Set Safety
-                  </a>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/about')}
+                    className="f-link__policy bg-transparent border-0 cursor-pointer p-0"
+                  >
+                    {t.footer.links.about}
+                  </button>
                   <div className="footer-dot" />
                   <button
                     type="button"
                     onClick={() => onNavigate('/404')}
                     className="f-link__policy bg-transparent border-0 cursor-pointer p-0"
                   >
-                    404 Error Preview
+                    {t.footer.links.page404}
                   </button>
                 </div>
               </div>
@@ -201,7 +206,7 @@ export function Footer({ onOpenModal, onNavigate }: FooterProps) {
                 </a>
                 <div className="footer-dot" />
                 <a href={`mailto:${SPORTIN_AGENCY.email}`} className="f-link__policy">
-                  Email Studio
+                  {SPORTIN_AGENCY.email}
                 </a>
               </div>
             </div>

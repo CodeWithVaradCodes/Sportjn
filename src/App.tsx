@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { motion, MotionConfig } from 'framer-motion';
 import { ModalFlowType } from './data/metapicExactData';
+import { LanguageProvider } from './i18n/LanguageContext';
 import { Navbar } from './components/Navbar';
 import { MetapicHero } from './components/MetapicHero';
 import { AboutAndPartners } from './components/AboutAndPartners';
@@ -10,11 +11,13 @@ import { AppRoute, Footer } from './components/Footer';
 import { MetapicModal } from './components/MetapicModal';
 import { ForCreatorsPage } from './components/ForCreatorsPage';
 import { ForBrandsPage } from './components/ForBrandsPage';
+import { AboutUsPage } from './components/AboutUsPage';
 import { Custom404Page } from './components/Custom404Page';
 
 function resolvePathToRoute(pathname: string): AppRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
   if (clean === '/') return '/';
+  if (clean === '/about') return '/about';
   if (clean === '/for-creators') return '/for-creators';
   if (clean === '/for-brands') return '/for-brands';
   return '/404';
@@ -58,49 +61,76 @@ export default function App() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-white text-black overflow-x-clip">
-        <Navbar
-          currentRoute={route}
-          onOpenModal={setModalFlow}
-          onNavigate={navigateTo}
-        />
+    <LanguageProvider>
+      <MotionConfig reducedMotion="user">
+        <div className="min-h-screen flex flex-col bg-white text-black overflow-x-clip">
+          <Navbar
+            currentRoute={route}
+            onOpenModal={setModalFlow}
+            onNavigate={navigateTo}
+          />
 
-        <main className="flex-1 relative z-[5] bg-white">
-          {route === '/' && (
-            <>
-              <MetapicHero onOpenModal={setModalFlow} />
-              <AboutAndPartners onNavigate={navigateTo} />
-              <CommunityMeetChat onOpenModal={setModalFlow} />
-              <WhyCalculatorFaqCta onOpenModal={setModalFlow} />
-            </>
-          )}
+          <main className="flex-1 relative z-[5] bg-white">
+            {route === '/' && (
+              <>
+                <MetapicHero onOpenModal={setModalFlow} />
+                <AboutAndPartners onNavigate={navigateTo} />
+                <CommunityMeetChat onOpenModal={setModalFlow} />
+                <WhyCalculatorFaqCta onOpenModal={setModalFlow} />
+              </>
+            )}
 
-          {route === '/for-creators' && (
-            <ForCreatorsPage
-              onOpenModal={setModalFlow}
-              onNavigate={navigateTo}
-            />
-          )}
+            {route === '/about' && (
+              <motion.div
+                key="about-page"
+                initial={{ opacity: 0, scale: 0.985 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <AboutUsPage onOpenModal={setModalFlow} onNavigate={navigateTo} />
+              </motion.div>
+            )}
 
-          {route === '/for-brands' && (
-            <ForBrandsPage
-              onOpenModal={setModalFlow}
-              onNavigate={navigateTo}
-            />
-          )}
+            {route === '/for-creators' && (
+              <motion.div
+                key="creators-page"
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <ForCreatorsPage
+                  onOpenModal={setModalFlow}
+                  onNavigate={navigateTo}
+                />
+              </motion.div>
+            )}
 
-          {route === '/404' && <Custom404Page onNavigate={navigateTo} />}
-        </main>
+            {route === '/for-brands' && (
+              <motion.div
+                key="brands-page"
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <ForBrandsPage
+                  onOpenModal={setModalFlow}
+                  onNavigate={navigateTo}
+                />
+              </motion.div>
+            )}
 
-        <Footer onOpenModal={setModalFlow} onNavigate={navigateTo} />
+            {route === '/404' && <Custom404Page onNavigate={navigateTo} />}
+          </main>
 
-        <MetapicModal
-          flow={modalFlow}
-          onClose={() => setModalFlow(null)}
-          onSwitchFlow={setModalFlow}
-        />
-      </div>
-    </MotionConfig>
+          <Footer onOpenModal={setModalFlow} onNavigate={navigateTo} />
+
+          <MetapicModal
+            flow={modalFlow}
+            onClose={() => setModalFlow(null)}
+            onSwitchFlow={setModalFlow}
+          />
+        </div>
+      </MotionConfig>
+    </LanguageProvider>
   );
 }

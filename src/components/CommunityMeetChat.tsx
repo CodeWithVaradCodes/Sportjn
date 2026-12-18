@@ -7,12 +7,14 @@ import {
   MP_ASSETS,
 } from '../data/metapicExactData';
 import { MetapicLogo } from './MetapicLogo';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface CommunityMeetChatProps {
   onOpenModal: (flow: ModalFlowType) => void;
 }
 
 export function CommunityMeetChat({ onOpenModal }: CommunityMeetChatProps) {
+  const { t } = useLanguage();
   const reviewsTrackRef = useRef<HTMLDivElement | null>(null);
   const desktopVideoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const [pausedMap, setPausedMap] = useState<Record<string, boolean>>({});
@@ -93,11 +95,11 @@ export function CommunityMeetChat({ onOpenModal }: CommunityMeetChatProps) {
                     transition={{ duration: 0.6 }}
                     className="section-title-48 text-color-black"
                   >
-                    Our Creator Community
+                    {t.community.title}
                   </motion.h2>
                   <div className="mw-300">
                     <div className="p3-16-regular text-color-subtitle_whitebg">
-                      Real stories from the Nordic riders, creators, and equestrian models represented by SportIN Sweden
+                      {t.community.subtitle}
                     </div>
                   </div>
                 </div>
@@ -243,11 +245,11 @@ export function CommunityMeetChat({ onOpenModal }: CommunityMeetChatProps) {
                     transition={{ duration: 0.6 }}
                     className="section-title-48 text-color-black"
                   >
-                    Meet Our Skurup Studio &amp; Nordic Roster
+                    {t.community.meetTitle}
                   </motion.h2>
                   <div className="mw-374">
                     <div className="p3-16-regular text-color-subtitle_whitebg">
-                      Led from Skurup in southern Sweden by founder Sofia Wugk Tofält — connecting 45+ riders, UGC specialists, and models across the Nordics
+                      {t.community.chatSubtitle}
                     </div>
                   </div>
                 </div>

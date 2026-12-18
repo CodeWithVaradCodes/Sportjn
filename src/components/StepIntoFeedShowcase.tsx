@@ -13,6 +13,7 @@ import {
   User,
 } from 'lucide-react';
 import { MP_ASSETS } from '../data/metapicExactData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export type FeedStage = 'splash' | 'skeleton' | 'brand' | 'metrics';
 
@@ -518,6 +519,13 @@ function GlassMetricCard({
 }
 
 export function FeedMetricsOverlay({ stage }: { stage: FeedStage }) {
+  const { t } = useLanguage();
+  const translated = FEED_METRICS.map((m, i) => ({
+    ...m,
+    label: t.feed.cardLabels[i] ?? m.label,
+    delta: t.feed.cardDeltas[i] ?? m.delta,
+  }));
+
   return (
     <div className="relative z-10 w-full max-w-[1160px] mx-auto px-4 pointer-events-none">
       {/* Subtle ambient glow behind the central phone so frosted-glass blur pops cleanly */}
@@ -533,7 +541,7 @@ export function FeedMetricsOverlay({ stage }: { stage: FeedStage }) {
       <div className="grid grid-cols-2 lg:grid-cols-12 gap-3 md:gap-5 items-center mt-4 lg:mt-10">
         {/* Left Column Cards (Desktop col-span-4) */}
         <div className="col-span-2 lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3 md:gap-6">
-          {[FEED_METRICS[0], FEED_METRICS[2]].map((metric, idx) => (
+          {[translated[0], translated[2]].map((metric, idx) => (
             <GlassMetricCard key={metric.id} metric={metric} stage={stage} idx={idx} />
           ))}
         </div>
@@ -543,7 +551,7 @@ export function FeedMetricsOverlay({ stage }: { stage: FeedStage }) {
 
         {/* Right Column Cards (Desktop col-span-4) */}
         <div className="col-span-2 lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3 md:gap-6">
-          {[FEED_METRICS[1], FEED_METRICS[3]].map((metric, idx) => (
+          {[translated[1], translated[3]].map((metric, idx) => (
             <GlassMetricCard key={metric.id} metric={metric} stage={stage} idx={idx + 2} />
           ))}
         </div>

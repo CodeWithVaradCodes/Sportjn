@@ -1,2 +1,126 @@
 @import "tailwindcss";
 @import "./styles/metapic-webflow.css";
+
+@keyframes sportin-belt-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes sportin-starburst-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.sportin-belt-track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: sportin-belt-scroll 20s linear infinite;
+}
+
+.sportin-belt-track:hover {
+  animation-play-state: paused;
+}
+
+.sportin-starburst-spin {
+  will-change: transform;
+  animation: sportin-starburst-rotate 22s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sportin-belt-track,
+  .sportin-starburst-spin {
+    animation: none;
+  }
+}
+
+/* Global responsive polish across mobile (375px), tablet (768px), and desktop */
+html,
+body {
+  overflow-x: clip;
+}
+
+@media (max-width: 991px) {
+  .hero__padding {
+    min-height: 92vh;
+    height: auto !important;
+    padding-bottom: 13rem;
+  }
+  .main-img {
+    height: 30rem;
+    margin-top: -15rem;
+    padding-top: 2rem;
+    max-width: 21rem;
+    transform: translate(0%) !important;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .reviews__cont {
+    display: flex;
+    overflow-x: auto;
+    gap: 1.25rem;
+    padding-bottom: 1rem;
+    scroll-snap-type: x mandatory;
+  }
+  .reviews__cont .r-item {
+    flex: 0 0 280px;
+    scroll-snap-align: start;
+  }
+  .about__content {
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+  }
+  .about__item {
+    width: 100% !important;
+  }
+  .faq__grid {
+    grid-template-columns: 1fr !important;
+    gap: 2.25rem !important;
+  }
+  .faq__left {
+    position: static !important;
+  }
+  .footer__wr {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero__title {
+    font-size: 2.15rem !important;
+    line-height: 1.15 !important;
+  }
+  .section-title-48 {
+    font-size: 2rem !important;
+    line-height: 1.14 !important;
+  }
+  .button-group {
+    flex-direction: column;
+    width: 100%;
+  }
+  .hero__btn,
+  .hero__btn .btn {
+    width: 100%;
+  }
+  .main-img {
+    height: 25rem;
+    margin-top: -12rem;
+    max-width: 18rem;
+  }
+  .calc__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
