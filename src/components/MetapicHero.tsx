@@ -32,19 +32,23 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
 
   const { scrollYProgress: handProgress } = useScroll({
     target: productSectionRef,
-    offset: ['start 96%', 'start 32%'],
+    offset: ['start 98%', 'start 28%'],
   });
   const handTranslateX = useTransform(
     handProgress,
     [0, 1],
-    isDesktop ? ['-36%', '-30%'] : ['0%', '0%']
+    isDesktop ? ['-33%', '-30%'] : ['0%', '0%']
   );
-  const handTranslateY = useTransform(handProgress, [0, 1], [190, 0]);
-  const handOpacity = useTransform(handProgress, [0, 0.28], [0, 1]);
+  const handTranslateY = useTransform(
+    handProgress,
+    [0, 1],
+    [isDesktop ? 215 : 165, 0]
+  );
+  const handScale = useTransform(handProgress, [0, 1], [0.97, 1]);
   const cornerOpacity = useTransform(handProgress, [0.45, 0.9], [0, 1]);
 
   // Sequence when user scrolls into Page 2 ("Step into the feed"):
-  // splash (pink sportin SWEDEN screen) -> grey IG skeletons -> brand reveal -> max 4 animated metrics
+  // splash (pink sportin SWEDEN screen) -> grey IG skeletons -> brand reveal -> max 4 glassified metrics
   useEffect(() => {
     if (!inProductView) {
       setFeedStage('splash');
@@ -63,13 +67,13 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
   }, [inProductView]);
 
   return (
-    <div className="b-header">
+    <div className="b-header !h-auto">
       {/* SECTION 1: HERO (#hero) */}
       <header id="hero" className="hero">
         <div className="padding-global">
           <div className="w-layout-blockcontainer container-large w-container">
-            <div className="hero__padding !pt-[10vh] md:!pt-[11.5vh]">
-              <div className="hero__wr !justify-start gap-4 md:gap-5">
+            <div className="hero__padding !pt-[9.5vh] md:!pt-[11vh]">
+              <div className="hero__wr !justify-start gap-3.5 md:gap-4">
                 <div className="hero__b-top">
                   <h1 className="hero__title">
                     Where Creators and Brands Grow Together
@@ -192,20 +196,20 @@ export function MetapicHero({ onOpenModal }: MetapicHeroProps) {
                 </p>
               </motion.div>
 
-              {/* Max 4 Animated Performance Metrics surrounding the center hand phone */}
-              <FeedMetricsOverlay active={feedStage === 'metrics'} />
+              {/* Max 4 Animated Frosted-Glass Performance Metrics surrounding the center hand phone */}
+              <FeedMetricsOverlay stage={feedStage} />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Sticky Hand Holding Smartphone with Pink SportIN Sweden Splash -> Grey IG Placeholders -> Brand Reveal */}
+      {/* Sticky Hand Holding Smartphone: peeks on Hero load -> rises and transforms into IG feed on scroll */}
       <motion.div
         className="main-img"
         style={{
           x: handTranslateX,
           y: handTranslateY,
-          opacity: handOpacity,
+          scale: handScale,
         }}
       >
         <div className="main-img__wr">

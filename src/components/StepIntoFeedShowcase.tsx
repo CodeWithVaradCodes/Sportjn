@@ -172,7 +172,7 @@ export function PhoneFeedScreen({ stage }: { stage: FeedStage }) {
               initial={{ opacity: 1 }}
               exit={{ opacity: 0, scale: 1.04 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-0 flex flex-col items-center justify-center bg-[#f4b5d8] pb-8"
+              className="absolute inset-0 flex flex-col items-center justify-center bg-[#f4b5d8] pb-24"
             >
               <div className="text-center leading-none">
                 <div className="text-[26px] md:text-[31px] font-semibold tracking-[-0.04em] text-[#1a1318]">
@@ -375,61 +375,152 @@ export function PhoneFeedScreen({ stage }: { stage: FeedStage }) {
   );
 }
 
-export function FeedMetricsOverlay({ active }: { active: boolean }) {
+function GlassMetricCard({
+  metric,
+  stage,
+  idx,
+}: {
+  metric: (typeof FEED_METRICS)[number];
+  stage: FeedStage;
+  idx: number;
+}) {
+  const isVisible = stage !== 'splash';
+  const isLoading = stage === 'skeleton' || stage === 'brand';
+  const isReady = stage === 'metrics';
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20, scale: 0.95 }}
+      animate={
+        isVisible
+          ? { opacity: 1, y: 0, scale: 1 }
+          : { opacity: 0, y: 20, scale: 0.95 }
+      }
+      transition={{
+        duration: 0.52,
+        delay: idx * 0.09,
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      className={`pointer-events-auto relative rounded-2xl backdrop-blur-2xl bg-white/58 border border-white/85 shadow-[0_18px_46px_rgba(31,38,75,0.10),inset_0_1px_1px_rgba(255,255,255,0.95)] p-4 md:p-5 ${
+        isReady ? 'glass-card-sheen' : ''
+      }`}
+    >
+      {/* Subtle inner frosted highlight rim */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br from-white/75 via-white/10 to-[#ffc5ec]/20 opacity-80"
+      />
+
+      <div className="relative z-10">
+        {/* Card Header: Label + Icon */}
+        <div className="flex items-center justify-between gap-2 mb-2.5 min-h-[28px]">
+          {isLoading ? (
+            <div className="glass-shimmer-bar h-3.5 w-28 rounded-md" />
+          ) : (
+            <motion.span
+              initial={{ opacity: 0, filter: 'blur(8px)', y: 4 }}
+              animate={
+                isReady
+                  ? { opacity: 1, filter: 'blur(0px)', y: 0 }
+                  : { opacity: 0, filter: 'blur(8px)', y: 4 }
+              }
+              transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="text-[11px] font-semibold uppercase tracking-wider text-[#35445f]"
+            >
+              {metric.label}
+            </motion.span>
+          )}
+          <span
+            className="inline-flex items-center justify-center w-7 h-7 rounded-full border border-white/70 shadow-sm backdrop-blur-md shrink-0"
+            style={{ backgroundColor: metric.bgTint }}
+          >
+            <TrendingUp className="w-3.5 h-3.5 text-black" />
+          </span>
+        </div>
+
+        {/* Primary KPI Readout with Glassified Loading -> Blur-to-Crisp Unblur */}
+        <div className="min-h-[36px] flex items-center">
+          {isLoading ? (
+            <div className="glass-shimmer-bar h-8 w-36 rounded-lg" />
+          ) : (
+            <motion.div
+              initial={{ opacity: 0, filter: 'blur(12px)', scale: 0.96 }}
+              animate={
+                isReady
+                  ? { opacity: 1, filter: 'blur(0px)', scale: 1 }
+                  : { opacity: 0, filter: 'blur(12px)', scale: 0.96 }
+              }
+              transition={{ duration: 0.6, delay: 0.08 + idx * 0.09, ease: [0.16, 1, 0.3, 1] }}
+              className="text-2xl md:text-[2rem] font-semibold tracking-tight text-black leading-none"
+            >
+              <CountUpValue
+                target={metric.target}
+                active={isReady}
+                prefix={'prefix' in metric ? metric.prefix : ''}
+                decimals={metric.decimals}
+                suffix={'suffix' in metric ? metric.suffix : ''}
+              />
+            </motion.div>
+          )}
+        </div>
+
+        {/* Progress Bar */}
+        <div className="mt-3 h-1.5 w-full rounded-full bg-white/65 border border-white/70 overflow-hidden backdrop-blur-sm">
+          {isLoading ? (
+            <div className="glass-shimmer-bar h-full w-2/3 rounded-full" />
+          ) : (
+            <motion.div
+              initial={{ width: '0%' }}
+              animate={isReady ? { width: metric.barWidth } : { width: '0%' }}
+              transition={{ duration: 0.95, delay: 0.18 + idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="h-full rounded-full"
+              style={{ backgroundColor: metric.accent }}
+            />
+          )}
+        </div>
+
+        {/* Delta Subtitle */}
+        <div className="mt-2.5 min-h-[16px] flex items-center">
+          {isLoading ? (
+            <div className="glass-shimmer-bar h-2.5 w-24 rounded-md opacity-85" />
+          ) : (
+            <motion.div
+              initial={{ opacity: 0, filter: 'blur(6px)', y: 3 }}
+              animate={
+                isReady
+                  ? { opacity: 1, filter: 'blur(0px)', y: 0 }
+                  : { opacity: 0, filter: 'blur(6px)', y: 3 }
+              }
+              transition={{ duration: 0.5, delay: 0.16 + idx * 0.09, ease: [0.16, 1, 0.3, 1] }}
+              className="text-xs text-[#3f4654] font-medium"
+            >
+              {metric.delta}
+            </motion.div>
+          )}
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+export function FeedMetricsOverlay({ stage }: { stage: FeedStage }) {
   return (
     <div className="relative z-10 w-full max-w-[1160px] mx-auto px-4 pointer-events-none">
+      {/* Subtle ambient glow behind the central phone so frosted-glass blur pops cleanly */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-x-6 top-2 bottom-0 -z-10 flex items-center justify-between opacity-75"
+      >
+        <div className="w-[38%] h-72 rounded-full bg-gradient-to-tr from-[#ffc5ec]/35 via-[#dde2ff]/40 to-transparent blur-3xl" />
+        <div className="w-[38%] h-72 rounded-full bg-gradient-to-tl from-[#b3beeb]/35 via-[#ffc5ec]/30 to-transparent blur-3xl" />
+      </div>
+
       {/* Desktop: 2 cards on Left + 2 cards on Right of central phone; Mobile: neat 2x2 grid */}
       <div className="grid grid-cols-2 lg:grid-cols-12 gap-3 md:gap-5 items-center mt-4 lg:mt-10">
         {/* Left Column Cards (Desktop col-span-4) */}
         <div className="col-span-2 lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3 md:gap-6">
           {[FEED_METRICS[0], FEED_METRICS[2]].map((metric, idx) => (
-            <motion.div
-              key={metric.id}
-              initial={{ opacity: 0, y: 22, scale: 0.94 }}
-              animate={
-                active
-                  ? { opacity: 1, y: 0, scale: 1 }
-                  : { opacity: 0, y: 22, scale: 0.94 }
-              }
-              transition={{
-                duration: 0.55,
-                delay: idx * 0.14,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="pointer-events-auto rounded-2xl bg-white/95 backdrop-blur-md border border-black/8 shadow-[0_14px_40px_rgba(20,25,45,0.08)] p-4 md:p-5"
-            >
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#35445f]">
-                  {metric.label}
-                </span>
-                <span
-                  className="inline-flex items-center justify-center w-7 h-7 rounded-full"
-                  style={{ backgroundColor: metric.bgTint }}
-                >
-                  <TrendingUp className="w-3.5 h-3.5 text-black" />
-                </span>
-              </div>
-              <div className="text-2xl md:text-[2rem] font-semibold tracking-tight text-black leading-none">
-                <CountUpValue
-                  target={metric.target}
-                  active={active}
-                  decimals={metric.decimals}
-                  suffix={'suffix' in metric ? metric.suffix : ''}
-                />
-              </div>
-              <div className="mt-2.5 h-1.5 w-full rounded-full bg-zinc-100 overflow-hidden">
-                <motion.div
-                  initial={{ width: '0%' }}
-                  animate={active ? { width: metric.barWidth } : { width: '0%' }}
-                  transition={{ duration: 0.9, delay: 0.2 + idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
-                  className="h-full rounded-full"
-                  style={{ backgroundColor: metric.accent }}
-                />
-              </div>
-              <div className="mt-2 text-xs text-zinc-500 font-medium">
-                {metric.delta}
-              </div>
-            </motion.div>
+            <GlassMetricCard key={metric.id} metric={metric} stage={stage} idx={idx} />
           ))}
         </div>
 
@@ -439,54 +530,7 @@ export function FeedMetricsOverlay({ active }: { active: boolean }) {
         {/* Right Column Cards (Desktop col-span-4) */}
         <div className="col-span-2 lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3 md:gap-6">
           {[FEED_METRICS[1], FEED_METRICS[3]].map((metric, idx) => (
-            <motion.div
-              key={metric.id}
-              initial={{ opacity: 0, y: 22, scale: 0.94 }}
-              animate={
-                active
-                  ? { opacity: 1, y: 0, scale: 1 }
-                  : { opacity: 0, y: 22, scale: 0.94 }
-              }
-              transition={{
-                duration: 0.55,
-                delay: 0.08 + idx * 0.14,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="pointer-events-auto rounded-2xl bg-white/95 backdrop-blur-md border border-black/8 shadow-[0_14px_40px_rgba(20,25,45,0.08)] p-4 md:p-5"
-            >
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#35445f]">
-                  {metric.label}
-                </span>
-                <span
-                  className="inline-flex items-center justify-center w-7 h-7 rounded-full"
-                  style={{ backgroundColor: metric.bgTint }}
-                >
-                  <TrendingUp className="w-3.5 h-3.5 text-black" />
-                </span>
-              </div>
-              <div className="text-2xl md:text-[2rem] font-semibold tracking-tight text-black leading-none">
-                <CountUpValue
-                  target={metric.target}
-                  active={active}
-                  prefix={'prefix' in metric ? metric.prefix : ''}
-                  decimals={metric.decimals}
-                  suffix={'suffix' in metric ? metric.suffix : ''}
-                />
-              </div>
-              <div className="mt-2.5 h-1.5 w-full rounded-full bg-zinc-100 overflow-hidden">
-                <motion.div
-                  initial={{ width: '0%' }}
-                  animate={active ? { width: metric.barWidth } : { width: '0%' }}
-                  transition={{ duration: 0.9, delay: 0.25 + idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
-                  className="h-full rounded-full"
-                  style={{ backgroundColor: metric.accent }}
-                />
-              </div>
-              <div className="mt-2 text-xs text-zinc-500 font-medium">
-                {metric.delta}
-              </div>
-            </motion.div>
+            <GlassMetricCard key={metric.id} metric={metric} stage={stage} idx={idx + 2} />
           ))}
         </div>
       </div>
