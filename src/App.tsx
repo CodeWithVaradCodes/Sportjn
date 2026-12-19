@@ -92,31 +92,35 @@ export default function App() {
             )}
 
             {route === '/for-creators' && (
-              <motion.div
-                key="creators-page"
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <ForCreatorsPage
-                  onOpenModal={setModalFlow}
-                  onNavigate={navigateTo}
-                />
-              </motion.div>
+              <div className="bg-[#111319]">
+                <motion.div
+                  key="creators-page"
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <ForCreatorsPage
+                    onOpenModal={setModalFlow}
+                    onNavigate={navigateTo}
+                  />
+                </motion.div>
+              </div>
             )}
 
             {route === '/for-brands' && (
-              <motion.div
-                key="brands-page"
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <ForBrandsPage
-                  onOpenModal={setModalFlow}
-                  onNavigate={navigateTo}
-                />
-              </motion.div>
+              <div className="bg-[#141b29]">
+                <motion.div
+                  key="brands-page"
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <ForBrandsPage
+                    onOpenModal={setModalFlow}
+                    onNavigate={navigateTo}
+                  />
+                </motion.div>
+              </div>
             )}
 
             {route === '/404' && <Custom404Page onNavigate={navigateTo} />}
